@@ -142,7 +142,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       rel="noopener noreferrer"
                       className="text-slate-900 font-medium hover:text-blue-600 transition-colors"
                     >
-                      {post.author || "Jorge Muñoz Castillo"}
+                      Jorge M.
                     </a>
                   </span>
                 </div>

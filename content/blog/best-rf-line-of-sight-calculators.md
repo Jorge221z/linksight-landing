@@ -7,7 +7,7 @@ author: "Jorge Muñoz Castillo"
 ogImage: "/og-image.jpg"
 ---
 
-Setting up a reliable wireless link—whether it is a [915MHz Meshtastic node](/blog/why-meshtastic-node-fails-line-of-sight), a 5GHz WISP backhaul, or a [5.8GHz long-range FPV flight](/blog/fpv-long-range-line-of-sight)—always starts with the same fundamental question: **Will the terrain block my signal?**
+Setting up a reliable wireless link—whether it is a [915MHz Meshtastic node](/blog/why-meshtastic-node-fails-line-of-sight), a [5GHz WISP backhaul](/blog/wireless-ptp-site-survey-guide), or a [5.8GHz long-range FPV flight](/blog/fpv-long-range-line-of-sight)—always starts with the same fundamental question: **Will the terrain block my signal?**
 
 For decades, radio engineers and hobbyists have relied on desktop web utilities to plot elevation profiles and check Fresnel zone clearance. Those tools work fine when you are sitting at a desk with a 27-inch monitor and a mouse. 
 
@@ -43,7 +43,7 @@ If you need fast answers outdoors, choosing the right tool for your environment 
 
 ## 2. Ubiquiti ISP Design Center (Formerly airLink)
 
-Ubiquiti’s free web planner is an industry staple for Wireless Internet Service Providers (WISPs). 
+Ubiquiti’s free web planner is an industry staple for [Wireless Internet Service Providers (WISPs)](/blog/wireless-ptp-site-survey-guide). 
 
 * **Strengths:** It renders detailed terrain views and automatically calculates throughput estimates and link budgets for Ubiquiti hardware.
 * **Limitations:** It is heavily tied to Ubiquiti’s product catalog and requires loading a heavy WebGL environment. Trying to adjust link endpoints on a mobile browser while standing on a client's roof is slow and frustrating.
@@ -83,6 +83,18 @@ The smartest workflow combines desktop planning with native mobile verification:
 ## Related Articles
 
 <div class="blog-related-grid not-prose">
+  <a href="/blog/wireless-ptp-site-survey-guide" class="blog-related-card group">
+    <div>
+      <span class="blog-related-card-badge">WISP &bull; Site Survey</span>
+      <h3 class="blog-related-card-title">How to Run a Wireless Point-to-Point (PtP) Site Survey on Your Phone</h3>
+      <p class="blog-related-card-desc">Learn how WISP installers run fast wireless PtP site surveys, check Fresnel clearance, and calculate mast height on-site.</p>
+    </div>
+    <div class="blog-related-card-footer">
+      <span>Read article</span>
+      <span>&rarr;</span>
+    </div>
+  </a>
+
   <a href="/blog/why-meshtastic-node-fails-line-of-sight" class="blog-related-card group">
     <div>
       <span class="blog-related-card-badge">Meshtastic &bull; LoRa</span>
