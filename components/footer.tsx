@@ -192,10 +192,26 @@ export function Footer({ minimal = false }: FooterProps) {
               <ul className="space-y-3">
                 <li>
                   <Link
+                    href="/#features"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Features
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/pricing"
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/changelog"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Changelog
                   </Link>
                 </li>
                 <li>

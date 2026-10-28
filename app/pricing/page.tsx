@@ -144,6 +144,25 @@ export default function PricingPage() {
               </div>
 
             </div>
+
+            {/* Changelog link */}
+            <div className="mt-14 flex justify-center px-4">
+              <Link
+                href="/changelog"
+                className="group inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-300 hover:shadow-xs transition-all duration-200 cursor-pointer"
+              >
+                <span className="font-mono text-[11px] font-semibold tracking-tight px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-100 shrink-0">
+                  v1.3.0
+                </span>
+                <span className="text-xs sm:text-sm text-slate-600">
+                  Continuously improved <span className="text-slate-300 mx-1">—</span>{" "}
+                  <span className="font-medium text-slate-900 group-hover:text-blue-600 transition-colors">
+                    See recent updates in our Changelog
+                  </span>
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0" />
+              </Link>
+            </div>
           </div>
         </section>
 
