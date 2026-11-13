@@ -44,9 +44,9 @@ export const releases: Release[] = [
       },
       {
         type: "Engineering",
-        title: "Multi-Environment Build Variants & CI/CD",
+        title: "Internal Engineering Improvements",
         description:
-          "Configured isolated Android Product Flavors and refactored the automated deployment pipeline for stricter pre-release validation.",
+          "Under the hood optimizations and build refinements to enhance overall application stability and delivery.",
       },
     ],
   },
