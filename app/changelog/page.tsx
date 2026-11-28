@@ -77,6 +77,13 @@ function ChangeTypeBadge({ type }: { type: ChangeType }) {
           Engineering
         </span>
       )
+    case "Security":
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-zinc-100 text-zinc-700 border border-zinc-200/70">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+          Security
+        </span>
+      )
   }
 }
 

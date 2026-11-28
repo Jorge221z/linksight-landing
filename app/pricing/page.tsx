@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer"
 
 import { Check, ArrowRight, ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import { releases } from "@/lib/changelog"
 
 export const metadata: Metadata = {
   title: "Pricing - Basic & Pro Plans",
@@ -152,7 +153,7 @@ export default function PricingPage() {
                 className="group inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-300 hover:shadow-xs transition-all duration-200 cursor-pointer"
               >
                 <span className="font-mono text-[11px] font-semibold tracking-tight px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-100 shrink-0">
-                  v1.3.0
+                  {releases[0].version}
                 </span>
                 <span className="text-xs sm:text-sm text-slate-600">
                   Continuously improved <span className="text-slate-300 mx-1">—</span>{" "}

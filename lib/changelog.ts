@@ -1,4 +1,4 @@
-export type ChangeType = "New" | "Improved" | "Engineering"
+export type ChangeType = "New" | "Improved" | "Engineering" | "Security"
 
 export interface ChangelogItem {
   type: ChangeType
@@ -17,9 +17,60 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: "v1.4.0",
+    date: "November 29, 2026",
+    isLatest: true,
+    headline: "Precision GIS Map Upgrade & MGRS/USNG Coordinates",
+    summary:
+      "Major overhaul of the map workspace for field RF planning, introducing direct Decimal and MGRS/USNG coordinate fine-tuning, precision reticle pins, and state-aware geodesic link paths.",
+    changes: [
+      {
+        type: "New",
+        title: "Decimal & MGRS/USNG Coordinate Fine-Tuning",
+        description:
+          "Edit TX and RX coordinates directly in Decimal Degrees or MGRS/USNG grid format, with a one-tap clear action for fast site re-entry.",
+      },
+      {
+        type: "New",
+        title: "Map Compass Control",
+        description:
+          "Added an automatic orient-to-North button that appears whenever the map is rotated and resets bearing in one tap.",
+      },
+      {
+        type: "Improved",
+        title: "GIS-Grade Precision Map Pins",
+        description:
+          "Replaced standard teardrop pins with ground-accurate reticle markers and floating Carbon badges so exact rooftops, towers, and ridgelines remain unobstructed.",
+      },
+      {
+        type: "Improved",
+        title: "Clearer Endpoint Color System",
+        description:
+          "Migrated RX accents across the app to Electric Violet (`#A855F7`) alongside TX Blue, reserving red strictly for obstructed paths and error states.",
+      },
+      {
+        type: "Improved",
+        title: "State-Aware Geodesic Polylines",
+        description:
+          "Links now render along true great-circle geometry with high-contrast dark casing across Satellite, Terrain, and Normal layers—using dotted lines for draft links, solid lines for viable/marginal links, and dashed red lines for obstructed paths.",
+      },
+      {
+        type: "Improved",
+        title: "Calculation History Header",
+        description:
+          "Simplified the header layout and matched the refresh control to the map utility style across Light and Dark themes.",
+      },
+      {
+        type: "Security",
+        title: "Security & Privacy Improvements",
+        description:
+          "Routine under the hood security enhancements and data protection refinements.",
+      },
+    ],
+  },
+  {
     version: "v1.3.0",
     date: "October 28, 2026",
-    isLatest: true,
     headline: "Interactive 2D Profile Inspection & Auth Refinements",
     summary:
       "Precision touch scrubbing on the 2D elevation chart, clearer SRTM orbital diagnostics, and a streamlined dark carbon sign-in flow.",
