@@ -53,7 +53,7 @@ Most off-grid network builders eventually discover this concept and try to verif
 
 * **Laggy Desktop Web Tools:** Legacy RF calculation websites are built for desktop mouse-and-keyboard setups, not mobile touchscreens.
 * **High Data Usage & Crashes:** Loading gigabytes of heavy satellite tiles on a weak 4G connection often causes mobile browsers to freeze.
-* **Clunky Coordinate Pinning:** Accurately tapping exact GPS coordinates and adjusting mast heights on a small screen is notoriously difficult.
+* **Clunky Coordinate Pinning:** Accurately tapping [exact GPS or MGRS grid coordinates](/blog/tactical-offroad-rf-relay-mgrs-guide) and adjusting mast heights on a small screen is notoriously difficult.
 
 ## 4. A Modern Way to Plan Deployments in the Field
 
@@ -69,6 +69,18 @@ With LinkSight:
 ## Related Articles
 
 <div class="blog-related-grid not-prose">
+  <a href="/blog/tactical-offroad-rf-relay-mgrs-guide" class="blog-related-card group">
+    <div>
+      <span class="blog-related-card-badge">Tactical RF &bull; MGRS</span>
+      <h3 class="blog-related-card-title">How to Plan Tactical & Off-Road Wireless Relays Using MGRS Coordinates</h3>
+      <p class="blog-related-card-desc">Plan tactical, SAR, and off-road wireless relays using MGRS & USNG coordinates and learn how grid precision affects Line of Sight.</p>
+    </div>
+    <div class="blog-related-card-footer">
+      <span>Read article</span>
+      <span>&rarr;</span>
+    </div>
+  </a>
+
   <a href="/blog/best-rf-line-of-sight-calculators" class="blog-related-card group">
     <div>
       <span class="blog-related-card-badge">Tools &bull; Comparison</span>

@@ -15,7 +15,7 @@ The problem starts the moment you step outside.
 
 ## Why Desktop Web Calculators Fail Out in the Field
 
-When you are standing on a rooftop aligning a directional antenna, hiking a ridge to place an off-grid LoRa repeater, or scouting a mountain launch spot for an FPV flight, desktop-first web tools turn into a major bottleneck:
+When you are standing on a rooftop aligning a directional antenna, [hiking a ridge to place an off-grid LoRa repeater or tactical relay](/blog/tactical-offroad-rf-relay-mgrs-guide), or scouting a mountain launch spot for an FPV flight, desktop-first web tools turn into a major bottleneck:
 
 * **Touchscreen Friction:** Dragging tiny map pins on an unoptimized desktop webpage from a smartphone browser often results in accidental zooms, misplaced coordinates, and broken layouts.
 * **Heavy WebGL Battery Drain:** Full 3D browser tools load massive map tiles and scripts that overheat mobile devices and drain battery fast when you are off-grid.
