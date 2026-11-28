@@ -39,12 +39,24 @@ function FormattedText({ text }: { text: string }) {
     <>
       {parts.map((part, i) => {
         if (part.startsWith("`") && part.endsWith("`")) {
+          const content = part.slice(1, -1)
+          if (/^#[0-9A-Fa-f]{6}$/.test(content)) {
+            return (
+              <span
+                key={i}
+                title={content}
+                aria-label={`Color sample ${content}`}
+                className="inline-block w-3 h-3 rounded-[3px] mx-0.5 -mt-0.5 align-middle ring-1 ring-inset ring-black/15"
+                style={{ backgroundColor: content }}
+              />
+            )
+          }
           return (
             <code
               key={i}
               className="font-mono text-xs font-medium px-1.5 py-0.5 mx-0.5 bg-slate-100 text-slate-800 rounded border border-slate-200/80 align-baseline"
             >
-              {part.slice(1, -1)}
+              {content}
             </code>
           )
         }

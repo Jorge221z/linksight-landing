@@ -18,7 +18,7 @@ export interface Release {
 export const releases: Release[] = [
   {
     version: "v1.4.0",
-    date: "November 29, 2026",
+    date: "November 28, 2026",
     isLatest: true,
     headline: "Precision GIS Map Upgrade & MGRS/USNG Coordinates",
     summary:
