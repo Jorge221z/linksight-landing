@@ -32,7 +32,24 @@ export function Footer({ minimal = false }: FooterProps) {
 
               {/* Launchpad Badges */}
               <div className="flex flex-col items-start gap-3 pt-1">
-                {/* 1. BetaList */}
+                {/* 1. MicroLaunch */}
+                <a
+                  href="https://microlaunch.net/p/linksight?utm_source=badge-winner-microlaunch&utm_medium=badge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-xl transition-shadow duration-300 hover:shadow-md"
+                  aria-label="LinkSight on MicroLaunch - Product of the Day"
+                >
+                  <img
+                    src="https://wild-dust-0517.microlaunch.workers.dev/badges/potd/ml_potd_badge_v4.svg"
+                    alt="Microlaunch - Product of the Day"
+                    width={306}
+                    height={96}
+                    className="h-[46px] w-auto block object-contain"
+                  />
+                </a>
+
+                {/* 2. BetaList */}
                 <a
                   href="https://betalist.com/startups/linksight?utm_campaign=badge-linksight&utm_medium=badge&utm_source=badge-featured"
                   target="_blank"
@@ -49,7 +66,7 @@ export function Footer({ minimal = false }: FooterProps) {
                   />
                 </a>
 
-                {/* 2. Fazier */}
+                {/* 3. Fazier */}
                 <a
                   href="https://fazier.com/launches/linksight"
                   target="_blank"
@@ -66,7 +83,7 @@ export function Footer({ minimal = false }: FooterProps) {
                   />
                 </a>
 
-                {/* 3. JustHunt */}
+                {/* 4. JustHunt */}
                 <a
                   href="https://justhunt.co/startups/linksight"
                   target="_blank"
@@ -162,23 +179,6 @@ export function Footer({ minimal = false }: FooterProps) {
                       JustHunt
                     </span>
                   </div>
-                </a>
-
-                {/* 4. MicroLaunch */}
-                <a
-                  href="https://microlaunch.net/p/linksight?utm_source=badge-winner-microlaunch&utm_medium=badge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block rounded-xl transition-shadow duration-300 hover:shadow-md"
-                  aria-label="LinkSight on MicroLaunch - Product of the Day"
-                >
-                  <img
-                    src="https://wild-dust-0517.microlaunch.workers.dev/badges/potd/ml_potd_badge_v4.svg"
-                    alt="Microlaunch - Product of the Day"
-                    width={306}
-                    height={96}
-                    className="h-[46px] w-auto block object-contain"
-                  />
                 </a>
               </div>
 

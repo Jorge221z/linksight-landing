@@ -5,10 +5,10 @@ import { motion } from "framer-motion"
 import { RealtimePropertyCard } from "./realtime-property-card"
 
 const features = [
-  "High-precision GPS coordinate & pin placement.",
+  "Decimal & offline NATO MGRS / USNG coordinate omnibox + 1\u2011tap GPS lock.",
   "5 free calculations every single day.",
   "Adjustable AGL antenna heights & custom frequencies.",
-  "Instant visual LOS & Fresnel clearance verdicts.",
+  "Interactive 2D elevation crosshair with Fresnel % & ITU\u2011R link budget (dBm).",
 ]
 
 export function FeaturesSection() {

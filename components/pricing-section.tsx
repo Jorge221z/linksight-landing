@@ -63,7 +63,7 @@ function PresetFrequencyBadge({ frequencies }: { frequencies: string[] }) {
 }
 
 function CustomSweepFrequencyBadge() {
-  const [display, setDisplay] = React.useState("100.0 MHz")
+  const [display, setDisplay] = React.useState("1.0 MHz")
 
   React.useEffect(() => {
     let startTime: number | null = null
@@ -75,8 +75,8 @@ function CustomSweepFrequencyBadge() {
       const elapsed = (timestamp - startTime) % duration
       const progress = elapsed / duration
 
-      // Smooth exponential progression from 100 MHz to 60,000 MHz (60 GHz)
-      const mhz = 100 * Math.pow(60000 / 100, progress)
+      // Smooth exponential progression from 1 MHz to 100,000 MHz (100 GHz)
+      const mhz = Math.pow(100000, progress)
 
       if (mhz < 1000) {
         setDisplay(`${mhz.toFixed(1)} MHz`)

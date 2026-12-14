@@ -25,7 +25,7 @@ export function StructuredData() {
         "installUrl": "https://play.google.com/store/apps/details?id=com.linksight.app",
         "image": "https://linksightapp.com/og-image.jpg",
         "screenshot": "https://linksightapp.com/calc_graph.png",
-        "softwareVersion": "1.1.0",
+        "softwareVersion": "1.4.0",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -40,7 +40,8 @@ export function StructuredData() {
         "featureList": [
           "Instant Point-to-Point Line of Sight (LOS) calculation",
           "Elevation Profile using SRTM90m global topography",
-          "Fresnel Zone clearance analysis across 100 MHz – 60 GHz",
+          "Fresnel Zone clearance & ITU-R link budget analysis across 1 MHz – 100 GHz",
+          "Decimal & offline NATO MGRS / USNG coordinate input with 1-tap GPS lock",
           "Client-ready PDF feasibility study reports with company branding",
           "Adjustable AGL antenna mast heights and custom RF spectrum"
         ]
@@ -65,7 +66,7 @@ export function StructuredData() {
             "name": "Is it really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! You get 5 free calculations every single day, for life. This includes full access to all frequency presets, custom spectrum inputs (100 MHz – 60 GHz), and elevation graphs. No credit card required."
+              "text": "Yes! You get 5 free calculations every single day. This includes full access to all frequency presets, custom spectrum inputs (1 MHz – 100 GHz), and elevation graphs. No credit card required."
             }
           },
           {

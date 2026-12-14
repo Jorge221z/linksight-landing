@@ -78,7 +78,7 @@ export default function PricingPage() {
                     </li>
                     <li className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" strokeWidth={2.5} />
-                      <span className="text-sm">Custom RF spectrum &amp; presets (100 MHz – 60 GHz)</span>
+                      <span className="text-sm">Custom RF spectrum &amp; presets (1 MHz – 100 GHz)</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" strokeWidth={2.5} />

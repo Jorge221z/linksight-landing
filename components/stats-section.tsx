@@ -33,8 +33,8 @@ function useCountUp(end: number, duration = 2000, suffix = "") {
 export function StatsSection() {
   const [isVisible, setIsVisible] = useState(false)
 
-  const resolution = useCountUp(90, 2000, "m")
-  const coverage = useCountUp(100, 2000, "%")
+  const links = useCountUp(4000, 2000)
+  const countries = useCountUp(60, 2000)
   const latency = useCountUp(1, 2000, "s")
 
   useEffect(() => {
@@ -42,8 +42,8 @@ export function StatsSection() {
       ([entry]) => {
         if (entry.isIntersecting && !isVisible) {
           setIsVisible(true)
-          resolution.start()
-          coverage.start()
+          links.start()
+          countries.start()
           latency.start()
         }
       },
@@ -56,32 +56,29 @@ export function StatsSection() {
     return () => observer.disconnect()
   }, [isVisible])
 
+  const stats = [
+    { value: `${Number(links.value).toLocaleString("en-US")}+`, label: "Field Links Calculated" },
+    { value: `${countries.value}+`, label: "Countries Active" },
+    { value: "1MHz–100GHz", label: "Full RF Spectrum" },
+    { value: `< ${latency.value}`, label: "SRTM + Fresnel Compute" },
+  ]
+
   return (
-    <section id="stats-section" className="py-24 px-6 bg-background">
-      <div className="max-w-4xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-          <div
-            className={`text-center transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-          >
-            <p className="font-light text-foreground mb-2 text-6xl md:text-7xl leading-none">{resolution.value}</p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">Topographic Resolution</p>
-          </div>
-
-          <div
-            className={`text-center transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-          >
-            <p className="font-light text-foreground mb-2 text-6xl md:text-7xl leading-none">{coverage.value}</p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">Global Coverage</p>
-          </div>
-
-          <div
-            className={`text-center transition-all duration-1000 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-          >
-            <p className="font-light text-foreground mb-2 text-6xl md:text-7xl leading-none">
-              &lt; {latency.value}
-            </p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">Calculation Latency</p>
-          </div>
+    <section id="stats-section" className="py-16 sm:py-24 px-6 bg-background">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 sm:gap-x-10 sm:gap-y-12 lg:gap-x-8">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`min-w-0 text-center transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              style={{ transitionDelay: `${200 + index * 100}ms` }}
+            >
+              <p className="font-light tracking-tight text-foreground mb-2 text-4xl sm:text-4xl lg:text-3xl xl:text-4xl leading-none whitespace-nowrap">
+                {stat.value}
+              </p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

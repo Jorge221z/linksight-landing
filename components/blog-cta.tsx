@@ -37,7 +37,7 @@ export function BlogCTA({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>5 Free daily calculations for life</span>
+              <span>5 Free daily calculations included</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />

@@ -27,7 +27,7 @@ const services = [
   {
     icon: Radio,
     title: "Fresnel Intelligence",
-    description: "Precise Fresnel zone clearance calculations across sub-GHz, Wi-Fi, microwave, and custom frequencies (100 MHz – 60 GHz).",
+    description: "Precise Fresnel zone clearance calculations across sub-GHz, Wi-Fi, microwave, and custom frequencies (1 MHz – 100 GHz).",
     hasPreview: false,
   },
 ]

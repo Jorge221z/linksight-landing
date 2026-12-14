@@ -4,7 +4,7 @@ const faqs = [
   {
     question: "Is it really free?",
     answer:
-      "Yes! You get 5 free calculations every single day, for life. This includes full access to all frequency presets, custom spectrum inputs (100 MHz – 60 GHz), and elevation graphs. No credit card required.",
+      "Yes! You get 5 free calculations every single day. This includes full access to all frequency presets, custom spectrum inputs (1 MHz – 100 GHz), and elevation graphs. No credit card required.",
   },
   {
     question: "What is included in LinkSight Pro?",
