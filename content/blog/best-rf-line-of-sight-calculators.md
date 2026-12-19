@@ -78,7 +78,7 @@ SCADACore offers a free web-based RF Line of Sight utility geared toward industr
 The smartest workflow combines desktop planning with native mobile verification:
 
 1. **At Home:** Use desktop tools like HeyWhatThat or ISP Design Center on a large monitor for broad regional planning.
-2. **In the Field:** Use **[LinkSight](https://linksightapp.com)** on your Android phone to verify real-world coordinates on the spot, adjust antenna heights dynamically, and confirm your Fresnel zone clears every ridge before you deploy hardware or launch a flight.
+2. **In the Field:** Use **[LinkSight](https://linksightapp.com)** on your Android phone to verify real-world coordinates on the spot, [adjust antenna heights dynamically](/blog/wisp-minimum-tower-mast-height-calculator), and confirm your Fresnel zone clears every ridge before you deploy hardware or launch a flight.
 
 ## Related Articles
 

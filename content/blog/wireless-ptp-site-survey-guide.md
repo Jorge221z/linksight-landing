@@ -48,7 +48,7 @@ Set the calculator to match your actual deployment band (e.g., 5.8GHz for standa
 Once the terrain profile renders, look for the tightest gap between the terrain line and the lower boundary of the Fresnel zone. By dragging your finger along the **interactive 2D elevation chart** in LinkSight, you can inspect the exact distance, ground elevation, and remaining clearance at every meter along the path.
 
 ### 4. Simulate Mast and Tower Heights (AGL)
-If a mid-path ridge clips your Fresnel zone, you do not have to guess how much pipe to add. Adjust the **Antenna Height Above Ground Level (AGL)** on either end of the link—for example, testing a 3-meter rooftop tripod versus a 10-meter tower—and watch the clearance update instantly. You can give the client an immediate, data-backed quote on the mounting hardware required before leaving the property.
+If a mid-path ridge clips your Fresnel zone, you do not have to guess how much pipe to add. Adjust the **Antenna Height Above Ground Level (AGL)** on either end of the link—for example, testing a 3-meter rooftop tripod versus a 10-meter tower—and watch the clearance update instantly. To dial in the exact lowest mounting height without overbuilding steel, follow our guide on [calculating the minimum tower and mast height for 5.8 GHz / 6 GHz links](/blog/wisp-minimum-tower-mast-height-calculator). You can give the client an immediate, data-backed quote on the mounting hardware required before leaving the property.
 
 ## Common Field Mistakes to Avoid
 
@@ -63,6 +63,18 @@ While manufacturer-specific desktop suites have their place in the office, **[Li
 ## Related Articles
 
 <div class="blog-related-grid not-prose">
+  <a href="/blog/wisp-minimum-tower-mast-height-calculator" class="blog-related-card group">
+    <div>
+      <span class="blog-related-card-badge">WISP &bull; Tower Height</span>
+      <h3 class="blog-related-card-title">How to Calculate the Minimum Tower & Mast Height for a 5.8 GHz / 6 GHz WISP Link</h3>
+      <p class="blog-related-card-desc">Stop overbuilding towers or risking Fresnel obstruction. Learn how to calculate the exact minimum mast height on-site.</p>
+    </div>
+    <div class="blog-related-card-footer">
+      <span>Read article</span>
+      <span>&rarr;</span>
+    </div>
+  </a>
+
   <a href="/blog/best-rf-line-of-sight-calculators" class="blog-related-card group">
     <div>
       <span class="blog-related-card-badge">Tools &bull; Comparison</span>
