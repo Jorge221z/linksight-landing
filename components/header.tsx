@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import Image from "next/image"
 
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.linksight.app"
+import { PLAY_STORE_BASE_URL as GOOGLE_PLAY_URL } from "@/lib/pricing"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -62,9 +62,9 @@ export function Header() {
               alt="LinkSight Logo"
               className="w-10 h-10 object-cover rounded-[22%] shadow-sm transition-shadow duration-300 group-hover:shadow-md"
             />
-            <h2 className="text-xl font-[550] font-geist font-[family-name:var(--font-geist-sans)] text-neutral-800 dark:text-neutral-200 tracking-tight transition-colors duration-300 group-hover:text-neutral-600 dark:group-hover:text-neutral-400">
+            <span className="text-xl font-[550] font-geist font-[family-name:var(--font-geist-sans)] text-neutral-800 dark:text-neutral-200 tracking-tight transition-colors duration-300 group-hover:text-neutral-600 dark:group-hover:text-neutral-400">
               LinkSight
-            </h2>
+            </span>
           </Link>
 
           {/* Mobile/Tablet Google Play Badge - Centrado entre logo y menú */}

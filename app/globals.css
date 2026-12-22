@@ -439,3 +439,55 @@ hr {
   border: none !important;
   height: 0 !important;
 }
+
+/* LinkSight PRO brand shimmer — mirrors Android LinkSightProBrandTitle.kt */
+@keyframes linksight-pro-shimmer {
+  from {
+    background-position: -152.57px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.linksight-pro-shimmer {
+  color: #2979ff;
+  -webkit-text-fill-color: transparent;
+  background-image: repeating-linear-gradient(
+    109.29deg,
+    #1c5fcc 0px,
+    #2979ff 24px,
+    #00bcd4 48px,
+    #c5d8fc 72px,
+    #00bcd4 96px,
+    #2979ff 120px,
+    #1c5fcc 144px
+  );
+  background-size: 600px 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: linksight-pro-shimmer 4s linear infinite;
+}
+
+.linksight-pro-shimmer-light {
+  background-image: repeating-linear-gradient(
+    109.29deg,
+    #1449a0 0px,
+    #2979ff 36px,
+    #00bcd4 72px,
+    #2979ff 108px,
+    #1449a0 144px
+  );
+}
+
+.linksight-pro-shimmer::selection {
+  -webkit-text-fill-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linksight-pro-shimmer {
+    animation: none;
+    background-position: -18px 0;
+  }
+}

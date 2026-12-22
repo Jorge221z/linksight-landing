@@ -7,7 +7,7 @@ LinkSight is a native Android mobile application designed for instant point-to-p
 
 ## Key Features
 - **Line of Sight (LOS) Analysis**: Instant terrain elevation profile calculations between two GPS coordinates using SRTM90m global data.
-- **Fresnel Zone Clearance**: Real-time Fresnel zone calculation and obstruction detection across standard frequency presets (2.4 GHz, 5.8 GHz, 6.0 GHz, Sub-GHz 868/915 MHz) and arbitrary custom RF spectrum (100 MHz – 60 GHz).
+- **Fresnel Zone Clearance**: Real-time Fresnel zone calculation and obstruction detection across standard frequency presets (2.4 GHz, 5.8 GHz, 6.0 GHz, Sub-GHz 868/915 MHz) and arbitrary custom RF spectrum (1 MHz – 100 GHz).
 - **Interactive Map & Mast Height Tuning**: Interactive GPS coordinate pin-dropping with dynamic antenna mast height (AGL) adjustments.
 - **Client-Ready PDF Reports**: One-tap export of comprehensive engineering feasibility study reports with elevation charts, clearance verdicts, and company branding.
 - **Cloud Topography Engine**: Millisecond profile downloads without requiring gigabytes of offline maps on the device.
@@ -22,7 +22,7 @@ LinkSight is a native Android mobile application designed for instant point-to-p
 - **Platform**: Android Native (Kotlin)
 - **Elevation Data**: SRTM90m (Shuttle Radar Topography Mission, 90-meter global resolution)
 - **Calculation Latency**: <250ms
-- **Pricing**: Free tier (5 calculations/day, all frequency bands & custom inputs, no credit card required) & Pro tier (unlimited calculations, client-ready PDF exports, priority support).
+- **Pricing**: LinkSight Free (5 daily calculations, all frequency bands & custom inputs, no credit card required) & LinkSight PRO (unlimited LOS & height iterations, branded A4 PDF site surveys, priority email support) at $29.99/year or $4.99/month (USD reference prices; exact local pricing and taxes shown in Google Play).
 
 ## Links
 - Website: https://linksightapp.com

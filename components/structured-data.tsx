@@ -1,3 +1,9 @@
+import { PLAY_STORE_BASE_URL, PRICING_CONFIG } from "@/lib/pricing"
+import { faqs } from "@/lib/faq"
+
+const { currency, proAnnual, proMonthly } = PRICING_CONFIG
+
+/** Site-wide JSON-LD (Person, MobileApplication, WebSite). Rendered in the root layout. */
 export function StructuredData() {
   const schema = {
     "@context": "https://schema.org",
@@ -22,15 +28,60 @@ export function StructuredData() {
         "applicationCategory": "UtilitiesApplication",
         "description": "Instant Line of Sight. Zero Guesswork. Verify point-to-point wireless viability with global SRTM topographic data, straight from your pocket.",
         "url": "https://linksightapp.com",
-        "installUrl": "https://play.google.com/store/apps/details?id=com.linksight.app",
+        "installUrl": PLAY_STORE_BASE_URL,
         "image": "https://linksightapp.com/og-image.jpg",
         "screenshot": "https://linksightapp.com/calc_graph.png",
         "softwareVersion": "1.4.0",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "LinkSight Free",
+            "price": "0",
+            "priceCurrency": currency,
+            "availability": "https://schema.org/InStock",
+            "url": "https://linksightapp.com/pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": `LinkSight PRO — ${proAnnual.label}`,
+            "price": proAnnual.price.toFixed(2),
+            "priceCurrency": currency,
+            "category": "subscription",
+            "availability": "https://schema.org/InStock",
+            "url": "https://linksightapp.com/pricing",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": proAnnual.price.toFixed(2),
+              "priceCurrency": currency,
+              "billingDuration": "P1Y",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "ANN"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": `LinkSight PRO — ${proMonthly.label}`,
+            "price": proMonthly.price.toFixed(2),
+            "priceCurrency": currency,
+            "category": "subscription",
+            "availability": "https://schema.org/InStock",
+            "url": "https://linksightapp.com/pricing",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": proMonthly.price.toFixed(2),
+              "priceCurrency": currency,
+              "billingDuration": "P1M",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            }
+          }
+        ],
         "author": {
           "@id": "https://jorgemunoz.pro/#person"
         },
@@ -56,46 +107,32 @@ export function StructuredData() {
           "@id": "https://jorgemunoz.pro/#person"
         },
         "inLanguage": "en-US"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://linksightapp.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is it really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes! You get 5 free calculations every single day. This includes full access to all frequency presets, custom spectrum inputs (1 MHz – 100 GHz), and elevation graphs. No credit card required."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in LinkSight Pro?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "LinkSight Pro includes unlimited daily calculations, the ability to generate and export client-ready PDF feasibility reports with company branding, and priority engineering support."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does the elevation data come from?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We use the SRTM90m (Shuttle Radar Topography Mission) global database, which provides reliable and consistent 90-meter resolution topographic data for almost anywhere on Earth."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an internet connection?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The app downloads the specific elevation profile for your selected path in milliseconds from our high-speed servers, meaning you don't need to store gigabytes of maps on your phone."
-            }
-          }
-        ]
       }
     ]
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  )
+}
+
+/** FAQPage JSON-LD — render ONLY on pages with a visible FAQ (currently `/`). */
+export function FAQStructuredData() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://linksightapp.com/#faq",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
   }
 
   return (

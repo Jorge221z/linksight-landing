@@ -9,10 +9,12 @@ import { PricingSection } from "@/components/pricing-section"
 import { FAQSection } from "@/components/faq-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
+import { FAQStructuredData } from "@/components/structured-data"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
+      <FAQStructuredData />
       <Header />
       <HeroSection />
       <StatsSection />

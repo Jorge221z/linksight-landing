@@ -1,27 +1,5 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-
-const faqs = [
-  {
-    question: "Is it really free?",
-    answer:
-      "Yes! You get 5 free calculations every single day. This includes full access to all frequency presets, custom spectrum inputs (1 MHz – 100 GHz), and elevation graphs. No credit card required.",
-  },
-  {
-    question: "What is included in LinkSight Pro?",
-    answer:
-      "LinkSight Pro includes unlimited daily calculations, the ability to generate and export client-ready PDF feasibility reports with company branding, and priority engineering support.",
-  },
-  {
-    question: "Where does the elevation data come from?",
-    answer:
-      "We use the SRTM90m (Shuttle Radar Topography Mission) global database, which provides reliable and consistent 90-meter resolution topographic data for almost anywhere on Earth.",
-  },
-  {
-    question: "Do I need an internet connection?",
-    answer:
-      "Yes. The app downloads the specific elevation profile for your selected path in milliseconds from our high-speed servers, meaning you don't need to store gigabytes of maps on your phone.",
-  },
-]
+import { faqs } from "@/lib/faq"
 
 export function FAQSection() {
   return (

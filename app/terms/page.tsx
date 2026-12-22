@@ -3,6 +3,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import { PRICING_CONFIG, formatPrice } from "@/lib/pricing"
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -69,7 +70,7 @@ export default function TermsPage() {
                   LinkSight offers a Freemium model. Users are granted a limited number of free calculations per day.
                 </li>
                 <li>
-                  Users may upgrade to &quot;LinkSight PRO&quot; via an auto-renewing subscription (e.g., €3.59/month) to unlock unlimited calculations and PDF reports.
+                  Users may upgrade to &quot;LinkSight PRO&quot; via an auto-renewing subscription — {PRICING_CONFIG.proAnnual.label} ({formatPrice(PRICING_CONFIG.proAnnual.price)}/year) or {PRICING_CONFIG.proMonthly.label} ({formatPrice(PRICING_CONFIG.proMonthly.price)}/month), reference prices in USD — to unlock unlimited calculations and PDF reports. Exact local currency pricing and applicable taxes/VAT are shown in Google Play before purchase.
                 </li>
                 <li>
                   All payments, subscriptions, and transaction verifications are securely handled by Google Play Billing and managed via RevenueCat. We do not store or process your credit card information on our servers.
