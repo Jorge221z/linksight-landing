@@ -26,8 +26,8 @@ export default function AccountDeletionPage() {
       <div>
         <Header />
 
-        <div className="max-w-3xl mx-auto px-6 pt-44 pb-24">
-          <div className="text-left mb-8">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-24">
+          <div className="text-left mb-6 sm:mb-8">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 transition-colors group cursor-pointer"

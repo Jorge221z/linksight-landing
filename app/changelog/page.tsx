@@ -106,8 +106,8 @@ export default function ChangelogPage() {
         <Header />
 
         {/* Hero Section */}
-        <section className="pt-44 pb-16 px-6">
-          <div className="max-w-4xl mx-auto text-left mb-8">
+        <section className="pt-28 sm:pt-32 pb-10 sm:pb-12 px-4 sm:px-6">
+          <div className="max-w-4xl mx-auto text-left mb-6 sm:mb-8">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 transition-colors group cursor-pointer"
@@ -118,7 +118,7 @@ export default function ChangelogPage() {
           </div>
 
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-normal tracking-tight mb-6 font-serif text-slate-900">
+            <h1 className="text-4xl md:text-6xl font-normal tracking-tight mb-4 font-serif text-slate-900">
               Changelog
             </h1>
 
@@ -129,7 +129,7 @@ export default function ChangelogPage() {
         </section>
 
         {/* Timeline Section */}
-        <section className="pb-20 px-6">
+        <section className="pb-20 px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
             <div className="space-y-0">
               {releases.map((release, index) => {

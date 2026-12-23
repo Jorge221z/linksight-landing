@@ -139,8 +139,7 @@ export default function PricingPage() {
 
             {/* Disclosures */}
             <p className="mt-8 text-[13px] text-zinc-600 max-w-2xl mx-auto text-center leading-relaxed text-pretty">
-              Exact local currency pricing and applicable taxes/VAT are shown in-app before purchase. Subscriptions
-              auto-renew and can be canceled anytime in Google Play.
+              Final price &amp; taxes shown in Google Play · Auto-renews, cancel anytime.
             </p>
           </div>
         </section>
