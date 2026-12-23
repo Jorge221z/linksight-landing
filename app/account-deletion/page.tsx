@@ -62,10 +62,10 @@ export default function AccountDeletionPage() {
               <p className="text-slate-600 leading-relaxed">
                 To request the permanent deletion of your account, send an email to{" "}
                 <a
-                  href="mailto:jorgemunoz.labs@gmail.com?subject=Account%20Deletion%20Request"
+                  href="mailto:support@linksightapp.com?subject=Account%20Deletion%20Request"
                   className="text-blue-600 font-medium hover:underline"
                 >
-                  jorgemunoz.labs@gmail.com
+                  support@linksightapp.com
                 </a>{" "}
                 with the subject line <strong className="text-slate-800">&apos;Account Deletion Request&apos;</strong>.
               </p>

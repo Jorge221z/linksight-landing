@@ -96,7 +96,7 @@ export default function PrivacyPage() {
             <section className="space-y-4">
               <h2 className="text-xl font-semibold text-slate-900">4. Data Retention and Deletion (Your Rights)</h2>
               <p>
-                You have the right to request the deletion of your personal data at any time. You can request account and data deletion directly within the LinkSight app settings or by contacting us at <a href="mailto:jorgemunoz.labs@gmail.com" className="text-blue-600 hover:underline">jorgemunoz.labs@gmail.com</a>. Once requested, your email address and associated data will be permanently deleted from our databases.
+                You have the right to request the deletion of your personal data at any time. You can request account and data deletion directly within the LinkSight app settings or by contacting us at <a href="mailto:support@linksightapp.com" className="text-blue-600 hover:underline">support@linksightapp.com</a>. Once requested, your email address and associated data will be permanently deleted from our databases.
               </p>
             </section>
 
@@ -111,8 +111,8 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold text-slate-900">6. Contact Us</h2>
               <p>
                 If you have any questions about this Privacy Policy, please contact us at:{" "}
-                <a href="mailto:jorgemunoz.labs@gmail.com" className="text-blue-600 hover:underline">
-                  jorgemunoz.labs@gmail.com
+                <a href="mailto:support@linksightapp.com" className="text-blue-600 hover:underline">
+                  support@linksightapp.com
                 </a>
               </p>
             </section>

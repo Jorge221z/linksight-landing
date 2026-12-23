@@ -106,8 +106,8 @@ export default function TermsPage() {
               <h2 className="text-xl font-semibold text-slate-900">7. Contact Us</h2>
               <p>
                 For any questions regarding these Terms, please contact us at:{" "}
-                <a href="mailto:jorgemunoz.labs@gmail.com" className="text-blue-600 hover:underline">
-                  jorgemunoz.labs@gmail.com
+                <a href="mailto:support@linksightapp.com" className="text-blue-600 hover:underline">
+                  support@linksightapp.com
                 </a>
               </p>
             </section>

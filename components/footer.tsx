@@ -244,7 +244,7 @@ export function Footer({ minimal = false }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="mailto:jorgemunoz.labs@gmail.com"
+                    href="mailto:support@linksightapp.com"
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     Contact
