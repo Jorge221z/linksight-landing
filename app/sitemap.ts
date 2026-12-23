@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/changelog`,
-      lastModified: new Date(),
+      lastModified: "2026-12-23",
       changeFrequency: "weekly",
       priority: 0.8,
     },

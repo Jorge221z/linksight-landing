@@ -17,9 +17,42 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: "v1.5.0",
+    date: "December 23, 2026",
+    isLatest: true,
+    headline: "Annual PRO Plan, Smarter Link Parameters & UI Parity",
+    summary:
+      "New Annual PRO billing with live subscription status, one-tap frequency quick-fixes, duplicate-run protection, and redesigned Paywall and Settings screens.",
+    changes: [
+      {
+        type: "New",
+        title: "Annual PRO Plan & Live Subscription Status",
+        description:
+          "Introduced a new Annual PRO subscription option alongside Monthly billing, plus live plan status and renewal details directly inside Settings.",
+      },
+      {
+        type: "New",
+        title: "Smarter Link Parameters",
+        description:
+          "Added a one-tap MHz quick-fix when frequencies are entered in GHz, along with duplicate-calculation protection to prevent redundant link runs.",
+      },
+      {
+        type: "Improved",
+        title: "Redesigned Paywall & Settings UI",
+        description:
+          "Rebuilt the Paywall and Settings screens with full Light and Dark Mode visual parity and a unified `LinkSight PRO` identity.",
+      },
+      {
+        type: "Improved",
+        title: "Polish & Stability",
+        description:
+          "Improved visual contrast across UI elements, fixed Settings sync edge cases, and shipped general stability improvements.",
+      },
+    ],
+  },
+  {
     version: "v1.4.0",
     date: "November 28, 2026",
-    isLatest: true,
     headline: "Precision GIS Map Upgrade & MGRS/USNG Coordinates",
     summary:
       "Major overhaul of the map workspace for field RF planning, introducing direct Decimal and MGRS/USNG coordinate fine-tuning, precision reticle pins, and state-aware geodesic link paths.",

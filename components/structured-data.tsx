@@ -1,7 +1,9 @@
 import { PLAY_STORE_BASE_URL, PRICING_CONFIG } from "@/lib/pricing"
+import { releases } from "@/lib/changelog"
 import { faqs } from "@/lib/faq"
 
 const { currency, proAnnual, proMonthly } = PRICING_CONFIG
+const LATEST_SOFTWARE_VERSION = releases[0].version.replace(/^v/, "")
 
 /** Site-wide JSON-LD (Person, MobileApplication, WebSite). Rendered in the root layout. */
 export function StructuredData() {
@@ -31,7 +33,7 @@ export function StructuredData() {
         "installUrl": PLAY_STORE_BASE_URL,
         "image": "https://linksightapp.com/og-image.jpg",
         "screenshot": "https://linksightapp.com/calc_graph.png",
-        "softwareVersion": "1.4.0",
+        "softwareVersion": LATEST_SOFTWARE_VERSION,
         "offers": [
           {
             "@type": "Offer",
