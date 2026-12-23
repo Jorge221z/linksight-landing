@@ -3,6 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { LinkSightProBrandTitle } from "@/components/linksight-pro-brand"
 import { ArrowLeft } from "lucide-react"
 import { releases, type ChangeType } from "@/lib/changelog"
 
@@ -48,6 +49,15 @@ function FormattedText({ text }: { text: string }) {
                 aria-label={`Color sample ${content}`}
                 className="inline-block w-3 h-3 rounded-[3px] mx-0.5 -mt-0.5 align-middle ring-1 ring-inset ring-black/15"
                 style={{ backgroundColor: content }}
+              />
+            )
+          }
+          if (content === "LinkSight PRO") {
+            return (
+              <LinkSightProBrandTitle
+                key={i}
+                tone="light"
+                className="font-semibold text-slate-900 whitespace-nowrap"
               />
             )
           }
