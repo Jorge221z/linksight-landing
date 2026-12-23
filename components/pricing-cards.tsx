@@ -1,9 +1,18 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Check, ArrowRight } from "lucide-react"
 import { track } from "@vercel/analytics"
-import { PRICING_CONFIG, formatPrice, getPlayStoreUrl } from "@/lib/pricing"
+import { PRICING_CONFIG, getPlayStoreUrl } from "@/lib/pricing"
+import { REGIONAL_PRICING } from "@/lib/regional-pricing"
+import {
+  DEFAULT_COUNTRY,
+  formatRegionalPrice,
+  getPriceSizeClass,
+  getPricingForCountry,
+  normalizeCountryCode,
+  type ResolvedRegionalPricing,
+} from "@/lib/regional-pricing-utils"
 import { cn } from "@/lib/utils"
 import { LinkSightProBrandTitle } from "@/components/linksight-pro-brand"
 
@@ -27,10 +36,9 @@ const PRO_FEATURES = [
   "Priority email support — fast-track responses & feature requests",
 ]
 
-const BILLING_OPTIONS: { id: Billing; label: string; amount: string; unit: string }[] = [
-  { id: "annual", label: proAnnual.label, amount: formatPrice(proAnnual.price), unit: "/yr" },
-  { id: "monthly", label: proMonthly.label, amount: formatPrice(proMonthly.price), unit: "/mo" },
-]
+const BILLING_IDS: readonly Billing[] = ["annual", "monthly"]
+
+const INITIAL_US_PRICING = getPricingForCountry(DEFAULT_COUNTRY)
 
 /*
  * Card anatomy — five rows shared by both cards. On md+ each card is a CSS subgrid of the
@@ -112,16 +120,53 @@ function FresnelSchematic() {
 
 export function PricingCards() {
   const [billing, setBilling] = useState<Billing>("annual")
+  const [pricing, setPricing] = useState<ResolvedRegionalPricing>(INITIAL_US_PRICING)
   const radioRefs = useRef<Record<Billing, HTMLButtonElement | null>>({ annual: null, monthly: null })
   const isAnnual = billing === "annual"
+
+  useEffect(() => {
+    const queryCountry = normalizeCountryCode(new URLSearchParams(window.location.search).get("country"))
+    if (queryCountry && Object.hasOwn(REGIONAL_PRICING, queryCountry)) {
+      setPricing(getPricingForCountry(queryCountry))
+      return
+    }
+
+    const controller = new AbortController()
+
+    fetch("/api/geo", { cache: "no-store", signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<{ country?: unknown }>) : null))
+      .then((data) => {
+        if (!data || typeof data.country !== "string") return
+        const geoCountry = normalizeCountryCode(data.country)
+        if (geoCountry && Object.hasOwn(REGIONAL_PRICING, geoCountry)) {
+          setPricing(getPricingForCountry(geoCountry))
+        }
+      })
+      .catch(() => {
+        // Ignore network or abort errors silently and keep canonical US/USD pricing.
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  const freeDisplay = formatRegionalPrice(0, pricing.currency, { compactWhole: true })
+  const monthlyDisplay = formatRegionalPrice(pricing.monthly, pricing.currency)
+  const annualDisplay = formatRegionalPrice(pricing.annual, pricing.currency)
+  const monthlyEquivalentDisplay = formatRegionalPrice(pricing.monthlyEquivalent, pricing.currency)
+  const heroPriceDisplay = isAnnual ? monthlyEquivalentDisplay : monthlyDisplay
+
+  const billingOptions: { id: Billing; label: string; amount: string; unit: string }[] = [
+    { id: "annual", label: proAnnual.label, amount: annualDisplay, unit: "/yr" },
+    { id: "monthly", label: proMonthly.label, amount: monthlyDisplay, unit: "/mo" },
+  ]
 
   const handleRadioKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowRight" && e.key !== "ArrowUp" && e.key !== "ArrowLeft") return
     e.preventDefault()
     const direction = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1
-    const nextOption = BILLING_OPTIONS[(currentIndex + direction + BILLING_OPTIONS.length) % BILLING_OPTIONS.length]
-    setBilling(nextOption.id)
-    radioRefs.current[nextOption.id]?.focus()
+    const nextId = BILLING_IDS[(currentIndex + direction + BILLING_IDS.length) % BILLING_IDS.length]
+    setBilling(nextId)
+    radioRefs.current[nextId]?.focus()
   }
 
   return (
@@ -143,8 +188,15 @@ export function PricingCards() {
 
         {/* Price */}
         <div className={cn(ROW_X, "pt-7 sm:pt-8")}>
-          <div className="flex items-baseline gap-2">
-            <span className="text-5xl font-semibold leading-none tracking-tight text-zinc-900 tabular-nums">$0</span>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span
+              className={cn(
+                getPriceSizeClass(freeDisplay),
+                "whitespace-nowrap font-semibold leading-none tracking-tight text-zinc-900 tabular-nums",
+              )}
+            >
+              {freeDisplay}
+            </span>
             <span className="text-sm text-zinc-600">forever</span>
           </div>
           <p className="mt-3 text-sm text-zinc-600">No credit card required</p>
@@ -177,7 +229,13 @@ export function PricingCards() {
             href={getPlayStoreUrl("free_cta")}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("pricing_cta_click", { plan: "free" })}
+            onClick={() =>
+              track("pricing_cta_click", {
+                plan: "free",
+                country: pricing.countryCode,
+                currency: pricing.currency,
+              })
+            }
             className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 transition-colors duration-200 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
             <span>Download Free</span>
@@ -222,17 +280,22 @@ export function PricingCards() {
           </p>
         </div>
 
-        {/* Price — fixed-width numerals + single-line sublines so toggling never shifts layout */}
+        {/* Price — adaptive numerals + flex-wrap so long regional strings never clip */}
         <div className={cn(ROW_X, "relative pt-7 sm:pt-8")} aria-live="polite">
-          <div className="flex items-baseline gap-2">
-            <span className="text-5xl font-semibold leading-none tracking-tight text-white tabular-nums">
-              {isAnnual ? formatPrice(proAnnual.monthlyEquivalent) : formatPrice(proMonthly.price)}
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span
+              className={cn(
+                getPriceSizeClass(heroPriceDisplay),
+                "whitespace-nowrap font-semibold leading-none tracking-tight text-white tabular-nums",
+              )}
+            >
+              {heroPriceDisplay}
             </span>
-            <span className="text-sm text-zinc-400">/ mo</span>
+            <span className="whitespace-nowrap text-sm text-zinc-400">/ mo</span>
             {isAnnual && (
-              <span className="ml-1 text-base font-normal text-zinc-400 tabular-nums">
+              <span className="ml-1 whitespace-nowrap text-base font-normal text-zinc-400 tabular-nums">
                 <span className="sr-only">down from </span>
-                <s className="decoration-zinc-400/75">{formatPrice(proMonthly.price)}</s>
+                <s className="decoration-zinc-400/75">{monthlyDisplay}</s>
               </span>
             )}
           </div>
@@ -248,7 +311,7 @@ export function PricingCards() {
             aria-label="LinkSight PRO billing cycle"
             className="divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 text-sm"
           >
-            {BILLING_OPTIONS.map((option, index) => {
+            {billingOptions.map((option, index) => {
               const selected = billing === option.id
               return (
                 <button
@@ -287,9 +350,9 @@ export function PricingCards() {
                     <span className={cn("font-medium", selected ? "text-white" : "text-zinc-300")}>
                       {option.label}
                     </span>
-                    {option.id === "annual" && (
+                    {option.id === "annual" && pricing.savingsPercent > 0 && (
                       <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-400">
-                        Save {proAnnual.savingsPercent}%
+                        Save {pricing.savingsPercent}%
                       </span>
                     )}
                   </span>
@@ -309,7 +372,13 @@ export function PricingCards() {
             href={getPlayStoreUrl(isAnnual ? "pro_annual_cta" : "pro_monthly_cta")}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("pricing_cta_click", { plan: isAnnual ? "pro_annual" : "pro_monthly" })}
+            onClick={() =>
+              track("pricing_cta_click", {
+                plan: isAnnual ? "pro_annual" : "pro_monthly",
+                country: pricing.countryCode,
+                currency: pricing.currency,
+              })
+            }
             className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-[#13151A] transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#13151A] motion-reduce:transition-none"
           >
             <span>{isAnnual ? "Get PRO Annual" : "Get PRO Monthly"}</span>

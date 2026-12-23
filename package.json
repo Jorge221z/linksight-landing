@@ -6,7 +6,9 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start"
+    "pricing:generate": "node scripts/generate-regional-pricing.mjs",
+    "start": "next start",
+    "test:pricing": "node --import ./tests/register-ts.mjs --test tests/regional-pricing.test.ts"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",

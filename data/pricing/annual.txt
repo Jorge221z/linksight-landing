@@ -1,0 +1,528 @@
+ Algeria
+DZD 2,700.00
+No VAT
+Argentina
+ARS 31,200.00
+No VAT
+Australia
+AUD 44.99
+10%
+Austria
+EUR 29.99
+20%
+Azerbaijan
+AZN 32.99
+No VAT
+Bahrain
+USD 29.99
+10%
+Bangladesh
+BDT 2,800.00
+15%
+Belgium
+EUR 29.99
+21%
+Bermuda
+USD 18.99
+No VAT
+Bolivia
+BOB 224.99
+No VAT
+Brazil
+BRL 109.99
+No VAT
+British Virgin Islands
+USD 18.99
+No VAT
+Bulgaria
+EUR 21.99
+20%
+Cambodia
+USD 18.99
+No VAT
+Cameroon
+XAF 14,100
+19.25%
+Canada
+CAD 37.99
+No VAT
+Cayman Islands
+USD 18.99
+No VAT
+Chile
+CLP 23,100
+19%
+Colombia
+COP 66,000
+No VAT
+Costa Rica
+CRC 8,500.00
+No VAT
+Croatia
+EUR 21.99
+25%
+Cyprus
+EUR 20.99
+19%
+Czechia
+CZK 549.99
+21%
+Côte d’Ivoire
+XOF 13,900
+18%
+Denmark
+DKK 229.00
+25% with 2 location overrides
+Hover over to see all rates
+Ecuador
+USD 18.99
+No VAT
+Egypt
+EGP 1,199.99
+14%
+El Salvador
+USD 18.99
+No VAT
+Estonia
+EUR 21.99
+24%
+Ethiopia
+ETB 3,100.00
+No VAT
+Finland
+EUR 29.99
+25.5% with 1 location override
+Hover over to see all rates
+France
+EUR 29.99
+20% with 11 location overrides
+Hover over to see all rates
+Georgia
+GEL 59.00
+18%
+Germany
+EUR 29.99
+19%
+Ghana
+GHS 280.00
+20%
+Gibraltar
+GBP 14.99
+No VAT
+Greece
+EUR 21.99
+24%
+Hong Kong
+HKD 208.00
+No VAT
+Hungary
+HUF 8,390
+27%
+India
+INR 2,100.00
+18%
+Indonesia
+IDR 349,000
+No VAT
+Iraq
+IQD 29,000
+No VAT
+Ireland
+EUR 29.99
+23%
+Israel
+ILS 63.90
+No VAT
+Italy
+EUR 29.99
+22%
+Japan
+JPY 4,700
+10%
+Jordan
+JOD 13.600
+No VAT
+Kazakhstan
+KZT 9,990.00
+16%
+Kenya
+KES 2,900.00
+16%
+Kuwait
+USD 29.99
+No VAT
+Latvia
+EUR 21.99
+21%
+Liechtenstein
+CHF 29.99
+8.1%
+Lithuania
+EUR 21.99
+21%
+Luxembourg
+EUR 29.99
+17%
+Macao
+MOP 199.00
+No VAT
+Malaysia
+MYR 86.99
+8%
+Mexico
+MXN 449.00
+16%
+Micronesia
+USD 18.99
+No VAT
+Monaco
+EUR 29.99
+20%
+Mongolia
+MNT 69,500.00
+No VAT
+Morocco
+MAD 239.99
+20%
+Myanmar (Burma)
+MMK 40,000
+No VAT
+Netherlands
+EUR 29.99
+21%
+New Zealand
+NZD 54.99
+15%
+Nigeria
+NGN 29,000.00
+7.5%
+Norway
+NOK 329.00
+25% with 1 location override
+Hover over to see all rates
+Oman
+USD 29.99
+5%
+Pakistan
+PKR 5,300.00
+No VAT
+Panama
+USD 18.99
+No VAT
+Paraguay
+PYG 125,000
+No VAT
+Peru
+PEN 66.99
+No VAT
+Philippines
+PHP 1,400.00
+12%
+Poland
+PLN 97.99
+23%
+Portugal
+EUR 29.99
+23%
+Qatar
+QAR 96.00
+No VAT
+Romania
+RON 114.99
+21%
+Russia
+RUB 1,599.00
+No VAT
+San Marino
+EUR 17.99
+No VAT
+Saudi Arabia
+SAR 82.99
+15%
+Senegal
+XOF 13,900
+18%
+Serbia
+RSD 2,499.00
+20%
+Singapore
+SGD 37.99
+9%
+Slovakia
+EUR 21.99
+23%
+Slovenia
+EUR 21.99
+22%
+South Africa
+ZAR 389.99
+15%
+South Korea
+KRW 39,000
+10%
+Spain
+EUR 29.99
+21% with 4 location overrides
+Hover over to see all rates
+Sri Lanka
+LKR 6,400.00
+No VAT
+Sweden
+SEK 349.00
+25%
+Switzerland
+CHF 29.99
+No VAT
+Taiwan
+TWD 920.00
+5%
+Tanzania
+TZS 62,000.00
+18%
+Thailand
+THB 700.00
+7%
+Turks & Caicos Islands
+USD 18.99
+No VAT
+Türkiye
+TRY 1,179.99
+20%
+Ukraine
+UAH 1,049.99
+20%
+United Arab Emirates
+AED 99.99
+5%
+United Kingdom
+GBP 24.99
+20%
+United States
+USD 29.99
+No VAT with 7 location overrides
+Hover over to see all rates
+Uzbekistan
+UZS 260,500.00
+12%
+Vatican City
+EUR 17.99
+No VAT
+Vietnam
+VND 500,000
+No VAT
+Albania
+USD 22.99
+20%
+Angola
+USD 18.99
+No VAT
+Antigua & Barbuda
+USD 18.99
+No VAT
+Armenia
+USD 18.99
+No VAT
+Aruba
+USD 18.99
+No VAT
+Bahamas
+USD 18.99
+No VAT
+Belarus
+USD 22.99
+20%
+Belize
+USD 18.99
+No VAT
+Bosnia & Herzegovina
+USD 18.99
+No VAT
+Botswana
+USD 18.99
+No VAT
+Cape Verde
+USD 18.99
+No VAT
+Chad
+USD 18.99
+No VAT
+Comoros
+USD 18.99
+No VAT
+Congo - Brazzaville
+USD 18.99
+No VAT
+Congo - Kinshasa
+USD 18.99
+No VAT
+Djibouti
+USD 18.99
+No VAT
+Dominica
+USD 18.99
+No VAT
+Dominican Republic
+USD 18.99
+No VAT
+Eritrea
+USD 18.99
+No VAT
+Fiji
+USD 18.99
+No VAT
+Gambia
+USD 18.99
+No VAT
+Grenada
+USD 18.99
+No VAT
+Guatemala
+USD 18.99
+No VAT
+Guinea
+USD 18.99
+No VAT
+Haiti
+USD 18.99
+No VAT
+Honduras
+USD 18.99
+No VAT
+Jamaica
+USD 18.99
+No VAT
+Kyrgyzstan
+USD 18.99
+No VAT
+Laos
+USD 18.99
+No VAT
+Lebanon
+USD 18.99
+No VAT
+Liberia
+USD 18.99
+No VAT
+Libya
+USD 18.99
+No VAT
+Maldives
+USD 18.99
+No VAT
+Mauritius
+USD 18.99
+No VAT
+Moldova
+USD 22.99
+20%
+Mozambique
+USD 18.99
+No VAT
+Namibia
+USD 18.99
+No VAT
+Nepal
+USD 21.99
+13%
+Nicaragua
+USD 18.99
+No VAT
+North Macedonia
+USD 22.99
+18%
+Papua New Guinea
+USD 18.99
+No VAT
+Rwanda
+USD 18.99
+No VAT
+Samoa
+USD 18.99
+No VAT
+Seychelles
+USD 18.99
+No VAT
+Sierra Leone
+USD 18.99
+No VAT
+Solomon Islands
+USD 18.99
+No VAT
+Somalia
+USD 18.99
+No VAT
+St. Kitts & Nevis
+USD 18.99
+No VAT
+St. Lucia
+USD 18.99
+No VAT
+Suriname
+USD 18.99
+No VAT
+Tajikistan
+USD 18.99
+No VAT
+Tonga
+USD 18.99
+No VAT
+Trinidad & Tobago
+USD 18.99
+No VAT
+Tunisia
+USD 18.99
+No VAT
+Turkmenistan
+USD 18.99
+No VAT
+Uganda
+USD 22.99
+18%
+Uruguay
+USD 18.99
+No VAT
+Vanuatu
+USD 18.99
+No VAT
+Venezuela
+USD 18.99
+No VAT
+Yemen
+USD 18.99
+No VAT
+Zambia
+USD 18.99
+No VAT
+Zimbabwe
+USD 18.99
+No VAT
+Benin
+EUR 17.99
+No VAT
+Burkina Faso
+EUR 17.99
+No VAT
+Central African Republic
+EUR 17.99
+No VAT
+Gabon
+EUR 17.99
+No VAT
+Guinea-Bissau
+EUR 17.99
+No VAT
+Iceland
+EUR 21.99
+24%
+Mali
+EUR 17.99
+No VAT
+Malta
+EUR 20.99
+18%
+Niger
+EUR 17.99
+No VAT
+Togo
+EUR 17.99
+No VAT 
