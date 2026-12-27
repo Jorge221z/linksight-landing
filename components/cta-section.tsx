@@ -1,63 +1,54 @@
 import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.linksight.app"
 
 export function CTASection() {
   return (
-    <section className="pt-32 pb-4 px-6 relative overflow-hidden">
+    <section className="border-y border-zinc-300/90 bg-[#DFE2E7] px-6 py-16 md:py-20">
+      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <Image
+          src="/images/ic_logo_playstore.png"
+          alt="LinkSight Android app icon"
+          width={64}
+          height={64}
+          className="size-16 rounded-[22%] object-cover shadow-[0_6px_18px_-4px_rgba(22,24,29,0.28)]"
+        />
 
-      {/* Texto decorativo de fondo */}
-      <div className="absolute inset-0 hidden lg:flex items-start justify-center pt-[18%] pointer-events-none select-none">
-        <span className="font-bold text-center text-[14vw] md:text-[12vw] leading-none tracking-tighter text-zinc-200/90 whitespace-nowrap">
-          CALCULATE
-        </span>
-      </div>
+        <h2 className="mt-5 font-serif text-3xl font-normal leading-tight text-balance text-ls-carbon-800 sm:text-5xl">
+          Your RF tool is live. Download it free.
+        </h2>
 
-      <div className="max-w-4xl mx-auto relative z-10">
+        <p className="mt-4 max-w-md text-base leading-relaxed text-ls-carbon-700">
+          Precision RF planning, right in your pocket. Free to start. No credit card needed.
+        </p>
 
-        {/* Título fuera de la card */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-blue-500 mb-4">
-            Available Now…
-          </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal leading-tight font-serif text-zinc-900 mb-5">
-            Your RF tool is live.<br className="hidden sm:block" /> Download it free.
-          </h2>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <a
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get LinkSight on Google Play"
+            className="inline-flex h-[56px] w-[189px] items-center justify-center overflow-hidden rounded-lg transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ls-azure-500"
+          >
+            <Image
+              src="/google-play-badge.svg"
+              alt="Get it on Google Play"
+              width={189}
+              height={189}
+              className="h-[189px] w-[189px] max-w-none shrink-0"
+            />
+          </a>
+
+          <Link
+            href="/pricing"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-ls-azure-600 transition-colors hover:text-ls-azure-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ls-azure-500"
+          >
+            Compare Free &amp; PRO
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+          </Link>
         </div>
-
-        {/* Card glassmorphism — badge + subtexto */}
-        <div className="
-          relative rounded-3xl px-8 py-10 sm:px-12 sm:py-12 text-center mb-20
-          bg-white/10 backdrop-blur-md
-          border border-white/30
-          shadow-[0_8px_40px_rgba(0,0,0,0.03),inset_0_1px_0_rgba(255,255,255,0.4)]
-        ">
-          <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
-          <div className="relative z-10 flex flex-col items-center gap-6">
-            <p className="text-zinc-500 max-w-sm leading-relaxed text-sm">
-              Precision RF planning, right in your pocket.<br />Free to start. No credit card needed.
-            </p>
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 transition-opacity hover:opacity-80 duration-200"
-              aria-label="Download on Google Play"
-            >
-              <Image
-                src="/google-play-badge.svg"
-                alt="Get it on Google Play"
-                width={432}
-                height={128}
-                className="h-52 w-auto"
-                priority
-              />
-            </a>
-          </div>
-        </div>
-
-
-
       </div>
     </section>
   )

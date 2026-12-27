@@ -1,179 +1,145 @@
 "use client"
 
-import { Globe, Radio, FileText, Eye, ExternalLink } from "lucide-react"
-import { useState, useEffect, useRef } from "react"
+import { ExternalLink, FileText, Globe, Maximize2, Radio, type LucideIcon } from "lucide-react"
 import {
   Dialog,
-  DialogTrigger,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
+  DialogTrigger,
 } from "@/components/ui/dialog"
 
-const services = [
+const tools: {
+  icon: LucideIcon
+  title: string
+  spec: string
+  description: string
+}[] = [
   {
     icon: Globe,
     title: "Global Topography",
-    description: "Integrated SRTM90m data for instant elevation maps without relying on heavy desktop software.",
-    hasPreview: false,
+    spec: "SRTM 90m",
+    description:
+      "Instant worldwide elevation profiles straight from your phone—no desktop GIS software required.",
   },
   {
     icon: FileText,
     title: "Client-Ready PDF Reports",
-    description: "Export complete engineering feasibility studies with elevation profiles, clearance metrics, and company branding in a single tap.",
-    hasPreview: true,
+    spec: "1-tap PDF",
+    description:
+      "Export complete feasibility studies with elevation profiles, clearance metrics, and your own company branding.",
   },
   {
     icon: Radio,
     title: "Fresnel Intelligence",
-    description: "Precise Fresnel zone clearance calculations across sub-GHz, Wi-Fi, microwave, and custom frequencies (1 MHz – 100 GHz).",
-    hasPreview: false,
+    spec: "1 MHz – 100 GHz",
+    description:
+      "Accurate first Fresnel zone clearance across sub-GHz, LoRa, Wi-Fi, microwave, and custom bands.",
   },
 ]
 
-function AnimatedIcon({ Icon, delay = 0 }: { Icon: any; delay?: number }) {
-  const [isVisible, setIsVisible] = useState(false)
-  const iconRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.3 },
-    )
-
-    if (iconRef.current) {
-      observer.observe(iconRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={iconRef} className="relative">
-      <Icon
-        className={`text-foreground h-16 w-16 ${isVisible ? "animate-draw-icon" : ""}`}
-        strokeWidth={1}
-        style={{
-          strokeDasharray: isVisible ? undefined : 1000,
-          strokeDashoffset: isVisible ? undefined : 1000,
-        }}
-      />
-    </div>
-  )
-}
-
 export function ServicesSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="tools" className="py-24 px-6 relative overflow-hidden">
-      <style jsx>{`
-        @keyframes drawPath {
-          from {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-          }
-          to {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 0;
-          }
-        }
-        :global(.animate-draw-icon) :global(path),
-        :global(.animate-draw-icon) :global(line),
-        :global(.animate-draw-icon) :global(polyline),
-        :global(.animate-draw-icon) :global(circle),
-        :global(.animate-draw-icon) :global(rect) {
-          animation: drawPath 2s ease-out forwards;
-        }
-      `}</style>
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">Advanced RF Tools</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Everything you need to plan, calculate, and document your wireless links from anywhere.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="group p-8 rounded-3xl hover:bg-zinc-50 transition-colors duration-300 text-center flex flex-col items-center"
-            >
-              <div className="mb-6 flex justify-center">
-                <AnimatedIcon Icon={service.icon} delay={index * 0.2} />
-              </div>
-              <h3 className="text-xl font-medium mb-3 text-foreground">{service.title}</h3>
-              <p className="text-muted-foreground leading-relaxed text-sm">{service.description}</p>
-
-              {service.hasPreview && (
-                <div className="mt-5">
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-800 border border-blue-200/80 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-sm"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Preview Sample PDF</span>
-                      </button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
-                      <DialogHeader className="pr-8">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                          <DialogTitle className="text-base sm:text-lg font-semibold text-left">
-                            Client-Ready PDF Report
-                          </DialogTitle>
-                          <a
-                            href="/images/pdf-report-preview.png"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:underline font-medium w-fit"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                            Open full size
-                          </a>
-                        </div>
-                        <DialogDescription className="text-xs text-muted-foreground text-left mt-1 leading-relaxed">
-                          Sample feasibility export generated on-the-go with LinkSight Pro — includes site elevation profiles, clearance metrics, and company branding.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="mt-3 rounded-xl overflow-hidden border border-border/80 shadow-md bg-zinc-100 p-2 sm:p-4 flex justify-center">
-                        <img
-                          src="/images/pdf-report-preview.png"
-                          alt="LinkSight PDF Report Preview"
-                          className="max-h-[60vh] sm:max-h-[70vh] w-auto max-w-full object-contain rounded-lg shadow-sm"
-                        />
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                </div>
-              )}
+    <section id="tools" className="relative scroll-mt-24 overflow-hidden px-6 py-16 md:py-20">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,400px)] lg:gap-12">
+          {/* Left: heading + hairline-divided tool list */}
+          <div className="space-y-6">
+            <div>
+              <h2 className="mb-3.5 font-serif text-3xl font-normal text-balance text-ls-carbon-800 md:text-4xl">
+                Advanced RF Tools
+              </h2>
+              <p className="max-w-[54ch] text-base leading-relaxed text-ls-carbon-500">
+                Everything you need to plan, calculate, and document your wireless links from anywhere.
+              </p>
             </div>
-          ))}
+
+            <ul className="border-t border-ls-light-outline/60">
+              {tools.map(({ icon: Icon, title, spec, description }) => (
+                <li
+                  key={title}
+                  className="flex items-start gap-3.5 border-b border-ls-light-outline/60 py-4.5"
+                >
+                  <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[10px] bg-ls-azure-50 text-ls-azure-600">
+                    <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-semibold text-ls-carbon-800">{title}</h3>
+                      <span className="font-mono text-xs text-ls-carbon-500 tabular-nums">{spec}</span>
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-ls-carbon-500">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right: real Client-Ready PDF Report preview */}
+          <div className="mx-auto w-full max-w-[400px] lg:mx-0">
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Inspect full-size sample PDF report"
+                  className="group block w-full cursor-pointer rounded-2xl bg-[#F4F5F7] p-3.5 text-left ring-1 ring-zinc-200/90 transition-shadow duration-200 hover:shadow-[0_4px_20px_-6px_rgba(22,24,29,0.14)] hover:ring-ls-azure-500/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ls-azure-500"
+                >
+                  <div className="relative overflow-hidden bg-white shadow-[0_1px_3px_rgba(22,24,29,0.08),0_8px_24px_-8px_rgba(22,24,29,0.12)] ring-1 ring-zinc-200/70">
+                    <img
+                      src="/images/pdf-report-preview.png"
+                      alt="Sample Ridge Line Site Survey PDF report exported with LinkSight showing an 11.74 km WISP elevation profile and -81.1 dBm optimal link status"
+                      className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between gap-2.5 px-0.5">
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-ls-carbon-800">
+                        Sample Site Survey PDF
+                      </p>
+                      <p className="whitespace-nowrap font-mono text-xs text-ls-carbon-500 tabular-nums">
+                        11.74 km · WISP · -81.1 dBm
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ls-azure-600 ring-1 ring-zinc-200/90 transition-colors group-hover:bg-ls-azure-50 group-hover:ring-ls-azure-500/30">
+                      <Maximize2 className="size-3" aria-hidden />
+                      Preview
+                    </span>
+                  </div>
+                </button>
+              </DialogTrigger>
+
+              <DialogContent className="flex max-h-[90vh] flex-col p-4 sm:max-w-3xl sm:p-6">
+                <DialogHeader className="shrink-0 pr-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <DialogTitle className="text-left text-base font-semibold text-ls-carbon-800 sm:text-lg">
+                      Client-Ready PDF Report
+                    </DialogTitle>
+                    <a
+                      href="/samples/linksight-sample-report.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-1 text-xs font-medium text-ls-azure-600 hover:text-ls-azure-700 hover:underline"
+                    >
+                      <ExternalLink className="size-3.5" aria-hidden />
+                      Open full PDF
+                    </a>
+                  </div>
+                  <DialogDescription className="mt-1 text-left text-xs leading-relaxed text-ls-carbon-500">
+                    Sample feasibility export generated on-the-go with LinkSight PRO — includes site elevation profiles, clearance metrics, and custom company branding.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-xl border border-zinc-200/80 bg-[#F4F5F7] p-3 sm:p-5">
+                  <img
+                    src="/images/pdf-report-preview.png"
+                    alt="Full Ridge Line Site Survey PDF report exported with LinkSight"
+                    className="mx-auto block w-full max-w-[680px] rounded-lg bg-white shadow-sm ring-1 ring-zinc-200/70"
+                  />
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
         </div>
       </div>
     </section>

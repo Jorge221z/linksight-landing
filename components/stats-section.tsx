@@ -1,20 +1,25 @@
 "use client"
-import { useEffect, useState } from "react"
 
-function useCountUp(end: number, duration = 2000, suffix = "") {
+import { useEffect, useRef, useState } from "react"
+
+function useCountUp(end: number, duration = 1400) {
   const [count, setCount] = useState(0)
   const [hasStarted, setHasStarted] = useState(false)
 
   useEffect(() => {
     if (!hasStarted) return
 
-    let startTime: number
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(end)
+      return
+    }
+
+    let startTime: number | undefined
     let animationFrame: number
 
     const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime
+      if (startTime === undefined) startTime = currentTime
       const progress = Math.min((currentTime - startTime) / duration, 1)
-
       const easeOutQuart = 1 - Math.pow(1 - progress, 4)
       setCount(Math.floor(easeOutQuart * end))
 
@@ -27,57 +32,64 @@ function useCountUp(end: number, duration = 2000, suffix = "") {
     return () => cancelAnimationFrame(animationFrame)
   }, [end, duration, hasStarted])
 
-  return { value: count + suffix, start: () => setHasStarted(true), hasStarted }
+  return { value: count, start: () => setHasStarted(true) }
 }
 
 export function StatsSection() {
   const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
-  const links = useCountUp(4000, 2000)
-  const countries = useCountUp(60, 2000)
+  const links = useCountUp(4000, 1400)
+  const countries = useCountUp(60, 1400)
 
   useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
+        if (entry.isIntersecting) {
           setIsVisible(true)
           links.start()
           countries.start()
+          observer.disconnect()
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.2 },
     )
 
-    const section = document.getElementById("stats-section")
-    if (section) observer.observe(section)
-
+    observer.observe(el)
     return () => observer.disconnect()
-  }, [isVisible])
+  }, [])
 
   const stats = [
-    { value: `${Number(links.value).toLocaleString("en-US")}+`, label: "Field Links Calculated" },
+    { value: `${links.value.toLocaleString("en-US")}+`, label: "Field Links Calculated" },
     { value: `${countries.value}+`, label: "Countries Active" },
     { value: "1MHz–100GHz", label: "Full RF Spectrum" },
     { value: "1–3s", label: "SRTM + Fresnel Compute" },
   ]
 
   return (
-    <section id="stats-section" className="py-16 sm:py-24 px-6 bg-background">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 sm:gap-x-10 sm:gap-y-12 lg:gap-x-8">
+    <section ref={sectionRef} id="stats-section" className="bg-background px-6 py-10 sm:py-12">
+      <div className="mx-auto max-w-6xl">
+        <dl className="grid grid-cols-2 border-y border-ls-light-outline/60 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={`min-w-0 text-center transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-              style={{ transitionDelay: `${200 + index * 100}ms` }}
+              className={`min-w-0 border-ls-light-outline/60 px-3 py-5 transition-opacity duration-500 sm:px-6 sm:py-6 [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b lg:border-b-0 lg:border-r lg:last:border-r-0 ${
+                isVisible ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ transitionDelay: `${index * 60}ms` }}
             >
-              <p className="font-light tracking-tight text-foreground mb-2 text-4xl sm:text-4xl lg:text-3xl xl:text-4xl leading-none whitespace-nowrap">
+              <dd className="whitespace-nowrap font-mono text-xl font-medium tracking-tight text-ls-carbon-800 tabular-nums sm:text-2xl">
                 {stat.value}
-              </p>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+              </dd>
+              <dt className="mt-1.5 text-xs font-medium leading-snug text-ls-carbon-500">
+                {stat.label}
+              </dt>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )
