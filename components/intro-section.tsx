@@ -1,64 +1,58 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function IntroSection() {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true)
+          observer.disconnect()
         }
       },
       { threshold: 0.2 },
     )
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section className="py-32 px-6 pb-16 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 hidden sm:flex justify-center pointer-events-none z-0">
-        <span className="font-bold text-center text-[14vw] md:text-[12vw] leading-none tracking-tighter text-zinc-200/80 whitespace-nowrap">
-          PRECISION
-        </span>
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div ref={sectionRef} className="relative px-6 lg:px-8 py-16 lg:py-10 overflow-hidden rounded-3xl">
-          {/* Background image that spans full width */}
-          <div className="absolute inset-0 w-full h-full">
+    <section className="px-6 py-10 md:py-14">
+      <div className="mx-auto max-w-6xl">
+        <div
+          ref={sectionRef}
+          className="relative overflow-hidden rounded-2xl px-6 py-14 ring-1 ring-black/10 sm:px-10 md:py-16 lg:px-12 lg:py-20"
+        >
+          {/* Background field photo */}
+          <div className="absolute inset-0">
             <img
               src="/images/field-engineer.jpg"
               alt="Telecommunications engineer in the field using smartphone for RF planning"
-              className={`w-full h-full object-cover object-[center_30%] transition-transform duration-1000 ease-out ${
-                isVisible ? "scale-100" : "scale-110"
+              className={`h-full w-full object-cover object-[center_28%] transition-transform duration-1000 ease-out motion-reduce:scale-100 motion-reduce:transition-none ${
+                isVisible ? "scale-100" : "scale-105"
               }`}
             />
-            {/* Overlay for better text readability */}
-            <div className="absolute inset-0 bg-black/20" />
+            {/* Directional Carbon900 scrim so text has strong contrast while keeping the engineer clear on the left */}
+            <div className="absolute inset-0 bg-gradient-to-t from-ls-carbon-900/90 via-ls-carbon-900/65 to-ls-carbon-900/25 lg:bg-gradient-to-l lg:from-ls-carbon-900/90 lg:via-ls-carbon-900/70 lg:to-ls-carbon-900/15" />
           </div>
 
-          {/* Text content on top */}
-          <div className="relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Copy column */}
+          <div className="relative z-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div className="lg:col-start-2">
-              <p className="text-sm uppercase tracking-[0.2em] text-white/80 font-medium mb-4">Our product</p>
-              <h2 className="font-sans md:text-4xl lg:text-5xl font-medium text-white text-balance mb-8 text-5xl drop-shadow-md">
+              <h2 className="font-serif text-3xl font-normal leading-tight text-balance text-white md:text-4xl">
                 Engineered for the field
               </h2>
-              <div className="space-y-6 text-white/90 leading-relaxed drop-shadow">
-                <p>
-                  LinkSight removes the guesswork from RF planning. Instantly calculate line of sight, analyze Fresnel zone clearance, and export professional PDF reports directly from your phone.
-                </p>
-              </div>
-              <div className="mt-10"></div>
+              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-ls-carbon-100/90">
+                LinkSight removes the guesswork from RF planning. Instantly calculate line of sight, analyze Fresnel zone clearance, and export professional PDF reports directly from your phone.
+              </p>
             </div>
           </div>
         </div>
