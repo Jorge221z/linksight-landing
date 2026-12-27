@@ -1,9 +1,6 @@
 "use client"
 import { useEffect, useState, useRef } from "react"
 import { AnimatedText } from "./animated-text"
-import { Space_Grotesk } from "next/font/google"
-
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"] })
 
 export function HeroSection() {
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -148,16 +145,23 @@ export function HeroSection() {
           opacity: 0;
           animation: heroSlideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-title-anim,
+          .hero-mockup-anim {
+            opacity: 1;
+            animation: none;
+          }
+        }
       `}</style>
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="text-center mb-8 sm:mb-12">
           <div className="hero-title-anim">
-            <h1 className={`${spaceGrotesk.className} text-[1.75rem] min-[390px]:text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.85rem] xl:text-[4.35rem] 2xl:text-[4.75rem] font-bold leading-[1.15] mb-4 sm:mb-6 w-full px-2 sm:px-4 max-w-7xl mx-auto text-black flex flex-col items-center gap-1 sm:gap-2`}>
+            <h1 className="font-geist text-[1.75rem] min-[390px]:text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.85rem] xl:text-[4.35rem] 2xl:text-[4.75rem] font-semibold tracking-[-0.03em] leading-[1.12] mb-4 sm:mb-6 w-full px-2 sm:px-4 max-w-7xl mx-auto text-black flex flex-col items-center gap-1 sm:gap-2">
               <span className="block lg:whitespace-nowrap max-w-full"><AnimatedText text="Instant Line of Sight." delay={0.3} /></span>
               <span className="block lg:whitespace-nowrap max-w-full"><AnimatedText text="Zero Guesswork." delay={0.5} /></span>
             </h1>
-            <p className="text-slate-600 text-sm sm:text-base md:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed text-balance mt-3 sm:mt-4">
+            <p className="text-ls-carbon-700 text-sm sm:text-base md:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed text-balance mt-3 sm:mt-4">
               Verify point-to-point wireless viability with global SRTM topographic data, straight from your pocket.
             </p>
           </div>

@@ -40,7 +40,7 @@ const SCENARIOS = {
     graphAlt: "LinkSight elevation profile and Fresnel zone — optimal 3.9 km link with 123.1% clearance",
     distance: "3.9 km",
     signal: "-48.8 dBm",
-    calcTime: "1.3 s",
+    calcTime: "1184 ms",
   },
   marginal: {
     tabLabel: "Marginal",
@@ -53,7 +53,7 @@ const SCENARIOS = {
     graphAlt: "LinkSight elevation profile and Fresnel zone — marginal 4.5 km link with 40.4% clearance",
     distance: "4.5 km",
     signal: "-82.7 dBm",
-    calcTime: "1.3 s",
+    calcTime: "1322 ms",
   },
   obstructed: {
     tabLabel: "Obstructed",
@@ -66,7 +66,7 @@ const SCENARIOS = {
     graphAlt: "LinkSight elevation profile and Fresnel zone — obstructed 3.0 km link blocked by terrain",
     distance: "3.0 km",
     signal: "Blocked",
-    calcTime: "1.3 s",
+    calcTime: "986 ms",
   },
 } as const
 

@@ -89,7 +89,7 @@ export function ServicesSection() {
                     <img
                       src="/images/pdf-report-preview.png"
                       alt="Sample Ridge Line Site Survey PDF report exported with LinkSight showing an 11.74 km WISP elevation profile and -81.1 dBm optimal link status"
-                      className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.015]"
+                      className="block h-auto w-full"
                     />
                   </div>
 
