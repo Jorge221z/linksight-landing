@@ -63,7 +63,7 @@ export function BlogCTA({
         </div>
 
         <div className="hidden border-l border-zinc-400/40 pl-10 md:flex">
-          <PlayStoreQR tone="light" size={116} className="flex" />
+          <PlayStoreQR tone="light" size={140} className="flex" />
         </div>
       </div>
     </aside>

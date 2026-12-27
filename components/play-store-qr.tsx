@@ -34,7 +34,7 @@ export function PlayStoreQR({ tone = "light", size = 120, className }: PlayStore
       </div>
       <p
         className={cn(
-          "mt-2.5 max-w-[152px] font-mono text-xs leading-snug",
+          "mt-3 max-w-[180px] font-mono text-xs leading-snug",
           isDark ? "text-slate-300" : "text-ls-carbon-700",
         )}
       >

@@ -56,7 +56,7 @@ export function CTASection() {
 
           {/* Desktop-only QR code (hidden on mobile/tablet where Google Play is directly tappable) */}
           <div className="hidden border-l border-zinc-400/40 pl-12 lg:flex">
-            <PlayStoreQR tone="light" size={128} className="flex" />
+            <PlayStoreQR tone="light" size={176} className="flex" />
           </div>
         </div>
       </div>
