@@ -30,7 +30,7 @@ Even if your 900 MHz ExpressLRS link remains connected at 99% LQ (Link Quality),
 
 Many pilots believe that as long as the tip of an antenna has an unobstructed straight line to the receiver, signal strength remains optimal. In RF engineering, radio propagation does not happen in a laser-thin line.
 
-Electromagnetic waves expand in three dimensions along the flight path, forming an elongated elliptical envelope known as the **Fresnel Zone**.
+Electromagnetic waves expand in three dimensions along the flight path, forming an elongated elliptical envelope known as the **[Fresnel Zone](/blog/long-haul-microwave-earth-curvature-fresnel-guide)**.
 
 If the centerline between your ground station and your aircraft is clear, but terrain encroaches into this 3D envelope:
 

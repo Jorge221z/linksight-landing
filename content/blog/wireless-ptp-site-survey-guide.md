@@ -52,7 +52,7 @@ If a mid-path ridge clips your Fresnel zone, you do not have to guess how much p
 
 ## Common Field Mistakes to Avoid
 
-*   **Ignoring Earth Curvature on Long Hops:** On links exceeding 8–10 km, the bulge of the Earth becomes a real physical obstacle near the midpoint. Always rely on a topographic calculator that factors in Earth curvature rather than eyeballing elevation differences.
+*   **Ignoring Earth Curvature on Long Hops:** On links exceeding 8–10 km, the [bulge of the Earth](/blog/long-haul-microwave-earth-curvature-fresnel-guide) becomes a real physical obstacle near the midpoint. Always rely on a topographic calculator that factors in Earth curvature rather than eyeballing elevation differences.
 *   **Forgetting Seasonal Foliage & Clutter:** SRTM topographic data maps bare-earth terrain elevation. If your interactive elevation profile shows your Fresnel zone skimming just 4 meters above a wooded ridge, deciduous trees leafing out in spring will kill the link. Always add a safety margin above forested hills or urban building zones.
 *   **Testing Only One Mounting Spot:** Sometimes walking 15 meters to the opposite corner of a flat roof moves the azimuth just enough to shoot through a saddle between two hills instead of straight over a peak.
 

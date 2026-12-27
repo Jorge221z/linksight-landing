@@ -17,7 +17,7 @@ Here is how to calculate the exact **minimum mast and tower height** you need be
 
 Calculating a reliable mounting height Above Ground Level (AGL) is not just about clearing the terrain line between Point A and Point B. At every meter along the link, your signal path must clear three stacked vertical margins:
 
-1. **Bare-Earth Terrain & Earth Curvature:** Digital elevation models (like SRTM) show ground elevation, and on hops beyond 8–10 km, Earth's curvature adds a measurable bulge near the center of the path (calculated using the standard `k = 4/3` effective Earth radius factor).
+1. **Bare-Earth Terrain & Earth Curvature:** Digital elevation models (like SRTM) show ground elevation, and on hops beyond 8–10 km, [Earth's curvature](/blog/long-haul-microwave-earth-curvature-fresnel-guide) adds a measurable bulge near the center of the path (calculated using the standard `k = 4/3` effective Earth radius factor).
 2. **60% First Fresnel Zone Clearance:** Radio energy expands into an elliptical corridor around the direct sightline. For stable high-order modulation (256-QAM / 1024-QAM) on 5.8 GHz and 6 GHz backhauls, you want at least **60% of the First Fresnel Zone unobstructed**—and 100% clearance wherever budget allows.
 3. **Local Clutter (Buildings & Foliage):** Topographic maps measure bare ground, not 10-meter urban rooftops or 15-meter eucalyptus and pine stands. Whatever clutter sits at the path's tightest pinch point must be added on top of your terrain clearance.
 
@@ -73,6 +73,18 @@ Overbuilding wastes hardware margin on every installation; underbuilding destroy
 ## Related Articles
 
 <div class="blog-related-grid not-prose">
+  <a href="/blog/long-haul-microwave-earth-curvature-fresnel-guide" class="blog-related-card group">
+    <div>
+      <span class="blog-related-card-badge">Microwave &bull; Long-Haul</span>
+      <h3 class="blog-related-card-title">Long-Haul Microwave Links (15–50 km): Earth Curvature, K-Factor, and 60% Fresnel Clearance</h3>
+      <p class="blog-related-card-desc">Master long-haul 5.8 GHz, 6 GHz, and 8 GHz backhauls and learn how Earth curvature, k-factor 4/3, and Fresnel clearance dictate tower height.</p>
+    </div>
+    <div class="blog-related-card-footer">
+      <span>Read article</span>
+      <span>&rarr;</span>
+    </div>
+  </a>
+
   <a href="/blog/wireless-ptp-site-survey-guide" class="blog-related-card group">
     <div>
       <span class="blog-related-card-badge">WISP &bull; Site Survey</span>
