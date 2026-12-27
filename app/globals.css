@@ -88,6 +88,32 @@ body,
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* LinkSight product tokens — mirrored from Android ui/theme/Color.kt */
+  --color-ls-azure-50: #e8f0fe;
+  --color-ls-azure-100: #c5d8fc;
+  --color-ls-azure-500: #2979ff;
+  --color-ls-azure-600: #1c5fcc;
+  --color-ls-azure-700: #1449a0;
+  --color-ls-carbon-900: #16181d;
+  --color-ls-carbon-850: #1e1e24;
+  --color-ls-carbon-800: #22252c;
+  --color-ls-carbon-700: #2c3038;
+  --color-ls-carbon-500: #495057;
+  --color-ls-carbon-400: #868e96;
+  --color-ls-carbon-300: #adb5bd;
+  --color-ls-carbon-100: #e8eaed;
+  --color-ls-light-bg: #f6f8ff;
+  --color-ls-light-variant: #edf0f7;
+  --color-ls-light-outline: #bec6d4;
+  --color-ls-clear: #00c897;
+  --color-ls-clear-dark: #009973;
+  --color-ls-warning: #ffc107;
+  --color-ls-warning-dark: #d97706;
+  --color-ls-obstructed: #ff5252;
+  --color-ls-obstructed-dark: #d32f2f;
+  --color-ls-rx: #a855f7;
+  --color-ls-teal: #00bcd4;
 }
 
 @layer base {
