@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { useState } from "react"
 
 type ScenarioId = "optimal" | "marginal" | "obstructed"
@@ -149,18 +149,21 @@ export function LinkProfileDemo() {
         {/* Dark app graph container */}
         <div className="mt-2 overflow-hidden rounded-xl bg-[#232429] ring-1 ring-white/10">
           <div className="relative aspect-[576/346] w-full">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={scenario}
-                src={current.graph}
-                alt={current.graphAlt}
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={reduce ? undefined : { opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
-                className="h-full w-full object-contain"
-              />
-            </AnimatePresence>
+            {SCENARIO_ORDER.map((id) => {
+              const item = SCENARIOS[id]
+              const active = id === scenario
+              return (
+                <img
+                  key={id}
+                  src={item.graph}
+                  alt={item.graphAlt}
+                  aria-hidden={!active}
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none ${
+                    active ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                />
+              )
+            })}
           </div>
         </div>
 
