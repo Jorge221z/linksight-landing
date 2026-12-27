@@ -15,13 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: "2026-12-27",
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: "2026-12-23",
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -40,19 +40,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPostUrls,
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
+      lastModified: "2026-12-23",
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
+      lastModified: "2026-12-23",
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/account-deletion`,
-      lastModified: new Date(),
+      lastModified: "2026-12-23",
       changeFrequency: "yearly",
       priority: 0.3,
     },

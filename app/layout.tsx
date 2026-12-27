@@ -20,10 +20,10 @@ const _playfair = Playfair_Display({ subsets: ["latin"] })
 export const metadata: Metadata = {
   metadataBase: new URL("https://linksightapp.com"),
   title: {
-    default: "LinkSight - Instant Line of Sight & RF Planning",
+    default: "LinkSight — Line of Sight, Fresnel Zone & Signal Strength",
     template: "%s | LinkSight",
   },
-  description: "Instant Line of Sight. Zero Guesswork. Verify point-to-point wireless viability with global SRTM topographic data, straight from your pocket.",
+  description: "Free Android RF planning app. Verify point-to-point line of sight, Fresnel zone clearance, and ITU-R link budgets with global SRTM terrain data in 1–3s.",
   keywords: [
     "RF planning",
     "microwave links",
@@ -62,12 +62,9 @@ export const metadata: Metadata = {
   ],
   creator: "Jorge Muñoz Castillo",
   publisher: "Jorge Muñoz Castillo",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "LinkSight - Instant Line of Sight & RF Planning",
-    description: "Instant Line of Sight. Zero Guesswork. Verify point-to-point wireless viability with global SRTM topographic data, straight from your pocket.",
+    title: "LinkSight — Line of Sight, Fresnel Zone & Signal Strength",
+    description: "Free Android RF planning app. Verify point-to-point line of sight, Fresnel zone clearance, and ITU-R link budgets with global SRTM terrain data in 1–3s.",
     url: "https://linksightapp.com",
     siteName: "LinkSight",
     images: [
@@ -75,7 +72,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "LinkSight - Instant Line of Sight & RF Planning",
+        alt: "LinkSight — Line of Sight, Fresnel Zone & Signal Strength",
       },
     ],
     locale: "en_US",
@@ -83,8 +80,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LinkSight - Instant Line of Sight & RF Planning",
-    description: "Instant Line of Sight. Zero Guesswork. Verify point-to-point wireless viability with global SRTM topographic data, straight from your pocket.",
+    title: "LinkSight — Line of Sight, Fresnel Zone & Signal Strength",
+    description: "Free Android RF planning app. Verify point-to-point line of sight, Fresnel zone clearance, and ITU-R link budgets with global SRTM terrain data in 1–3s.",
     images: ["/og-image.jpg"],
   },
   robots: {

@@ -3,14 +3,13 @@
 > Instant Line of Sight. Zero Guesswork. Verify point-to-point wireless viability with global SRTM topographic data on Android, straight from your pocket.
 
 ## Overview
-LinkSight is a native Android mobile application designed for instant point-to-point microwave link planning and line-of-sight (LOS) analysis directly in the field. It uses global SRTM90m topography data to calculate terrain elevation profiles and Fresnel zone obstructions with sub-second latency.
+LinkSight is a native Android mobile application designed for instant point-to-point microwave link planning and line-of-sight (LOS) analysis directly in the field. It uses global SRTM90m topography data to calculate terrain elevation profiles, first Fresnel zone clearance, and ITU-R link budgets in 1–3 seconds.
 
 ## Key Features
-- **Line of Sight (LOS) Analysis**: Instant terrain elevation profile calculations between two GPS coordinates using SRTM90m global data.
-- **Fresnel Zone Clearance**: Real-time Fresnel zone calculation and obstruction detection across standard frequency presets (2.4 GHz, 5.8 GHz, 6.0 GHz, Sub-GHz 868/915 MHz) and arbitrary custom RF spectrum (1 MHz – 100 GHz).
-- **Interactive Map & Mast Height Tuning**: Interactive GPS coordinate pin-dropping with dynamic antenna mast height (AGL) adjustments.
-- **Client-Ready PDF Reports**: One-tap export of comprehensive engineering feasibility study reports with elevation charts, clearance verdicts, and company branding.
-- **Cloud Topography Engine**: Millisecond profile downloads without requiring gigabytes of offline maps on the device.
+- **Line of Sight (LOS) Analysis**: Fast terrain elevation profile calculations between two coordinates using SRTM90m global data with four link states (Optimal, Marginal, Weak Signal, Path Obstructed).
+- **Fresnel Zone Clearance & Link Budget**: Real-time first Fresnel zone calculation, obstruction detection, and ITU-R link budget (dBm) across standard presets (868/915 MHz LoRa, 2.4/5.8 GHz Drones, 5.8/6.0 GHz WISP) and custom frequencies (1 MHz – 100 GHz).
+- **Offline Coordinates & Interactive Profile**: Decimal and offline NATO MGRS / USNG coordinate omnibox with 1-tap GPS lock, adjustable AGL antenna mast heights, and interactive 2D elevation crosshair.
+- **Client-Ready PDF Reports**: One-tap export of branded A4 feasibility study reports with elevation charts, clearance verdicts, and custom company branding.
 
 ## Target Users & Use Cases
 - **WISP Operators**: Plan broadband point-to-point microwave links and verify tower heights before dispatching installation crews.
@@ -21,13 +20,17 @@ LinkSight is a native Android mobile application designed for instant point-to-p
 ## Technical Specifications
 - **Platform**: Android Native (Kotlin)
 - **Elevation Data**: SRTM90m (Shuttle Radar Topography Mission, 90-meter global resolution)
-- **Calculation Latency**: <250ms
+- **Calculation Time**: 1–3 seconds
 - **Pricing**: LinkSight Free (5 daily calculations, all frequency bands & custom inputs, no credit card required) & LinkSight PRO (unlimited LOS & height iterations, branded A4 PDF site surveys, priority email support) at $29.99/year or $4.99/month (USD reference prices; exact local pricing and taxes shown in Google Play).
 
 ## Links
 - Website: https://linksightapp.com
 - Google Play Store: https://play.google.com/store/apps/details?id=com.linksight.app
 - Pricing: https://linksightapp.com/pricing
+- Blog & Guides: https://linksightapp.com/blog
+- Changelog: https://linksightapp.com/changelog
 - Privacy Policy: https://linksightapp.com/privacy
+- Terms of Service: https://linksightapp.com/terms
 - Account Deletion: https://linksightapp.com/account-deletion
+- Support: support@linksightapp.com
 - Developer: Jorge Muñoz Castillo (https://jorgemunoz.pro)

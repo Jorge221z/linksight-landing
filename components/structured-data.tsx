@@ -32,7 +32,11 @@ export function StructuredData() {
         "url": "https://linksightapp.com",
         "installUrl": PLAY_STORE_BASE_URL,
         "image": "https://linksightapp.com/og-image.jpg",
-        "screenshot": "https://linksightapp.com/calc_graph.png",
+        "screenshot": [
+          "https://linksightapp.com/calc_graph_viable.png",
+          "https://linksightapp.com/calc_graph_marginal.png",
+          "https://linksightapp.com/calc_graph_obstructed.png"
+        ],
         "softwareVersion": LATEST_SOFTWARE_VERSION,
         "offers": [
           {
