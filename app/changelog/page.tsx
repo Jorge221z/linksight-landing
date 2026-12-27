@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { BlogCTA } from "@/components/blog-cta"
 import { LinkSightProBrandTitle } from "@/components/linksight-pro-brand"
 import { ArrowLeft } from "lucide-react"
 import { releases, type ChangeType } from "@/lib/changelog"
-
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.linksight.app"
 
 export const metadata: Metadata = {
   title: {
@@ -247,43 +245,13 @@ export default function ChangelogPage() {
         </section>
 
         {/* Final CTA Card */}
-        <section className="pb-24 px-6">
+        <section className="pb-20 px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
-            <div className="relative rounded-3xl p-8 sm:p-10 bg-white border border-zinc-200/80 shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="flex items-center gap-5 text-left">
-                <img
-                  src="/images/ic_logo_playstore.png"
-                  alt="LinkSight Icon"
-                  className="w-16 h-16 object-cover rounded-[22%] shadow-sm shrink-0"
-                />
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-serif font-medium text-slate-900 mb-1">
-                    Ready to field test the latest release?
-                  </h3>
-                  <p className="text-sm text-slate-600 max-w-md leading-relaxed">
-                    Download LinkSight on Android to calculate Line of Sight, inspect 2D Fresnel zones, and verify link viability on the go.
-                  </p>
-                </div>
-              </div>
-
-              <div className="shrink-0 flex items-center justify-center">
-                <a
-                  href={GOOGLE_PLAY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-transform hover:scale-105 duration-200 inline-block -my-8 sm:-my-10"
-                  aria-label="Download LinkSight on Google Play"
-                >
-                  <Image
-                    src="/google-play-badge.svg"
-                    alt="Get it on Google Play"
-                    width={432}
-                    height={128}
-                    className="h-36 sm:h-44 md:h-48 w-auto"
-                  />
-                </a>
-              </div>
-            </div>
+            <BlogCTA
+              className="mt-0"
+              title="Ready to field test the latest release?"
+              description="Download LinkSight on Android to calculate Line of Sight, inspect 2D Fresnel zones, and verify link viability on the go."
+            />
           </div>
         </section>
       </div>

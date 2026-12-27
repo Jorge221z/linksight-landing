@@ -3,19 +3,23 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { PlayStoreQR } from "@/components/play-store-qr"
 
+import { cn } from "@/lib/utils"
+
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.linksight.app"
 
 interface BlogCTAProps {
   title?: string
   description?: string
+  className?: string
 }
 
 export function BlogCTA({
   title = "Plan RF links directly from your pocket",
   description = "Calculate terrain elevation profiles, Fresnel zone clearances, and ITU-R link budgets in seconds on Android—free to start with 5 daily calculations.",
+  className,
 }: BlogCTAProps) {
   return (
-    <aside className="not-prose mt-14 rounded-2xl border border-zinc-300/90 bg-[#DFE2E7] p-6 sm:p-8">
+    <aside className={cn("not-prose mt-14 rounded-2xl border border-zinc-300/90 bg-[#DFE2E7] p-6 sm:p-8", className)}>
       <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-10">
         <div>
           <div className="flex items-center gap-3.5">
