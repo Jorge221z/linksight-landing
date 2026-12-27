@@ -35,7 +35,6 @@ export function StatsSection() {
 
   const links = useCountUp(4000, 2000)
   const countries = useCountUp(60, 2000)
-  const latency = useCountUp(1, 2000, "s")
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,7 +43,6 @@ export function StatsSection() {
           setIsVisible(true)
           links.start()
           countries.start()
-          latency.start()
         }
       },
       { threshold: 0.3 },
@@ -60,7 +58,7 @@ export function StatsSection() {
     { value: `${Number(links.value).toLocaleString("en-US")}+`, label: "Field Links Calculated" },
     { value: `${countries.value}+`, label: "Countries Active" },
     { value: "1MHz–100GHz", label: "Full RF Spectrum" },
-    { value: `< ${latency.value}`, label: "SRTM + Fresnel Compute" },
+    { value: "1–3s", label: "SRTM + Fresnel Compute" },
   ]
 
   return (

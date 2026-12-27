@@ -80,7 +80,7 @@ export function Footer({ minimal = false }: FooterProps) {
                     aria-label="LinkSight on Fazier"
                   >
                     <img
-                      src="https://fazier.com/api/v1/public/badges/embed_image.svg?launch_id=12753&badge_type=featured&theme=dark"
+                      src="https://fazier.com/api/v1/public/badges/embed_image.svg?launch_id=12753&badge_type=featured&theme=light"
                       width={270}
                       height={54}
                       loading="lazy"
