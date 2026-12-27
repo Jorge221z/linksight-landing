@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getAllPosts, getPostBySlug } from "@/lib/blog"
 import { BlogStructuredData } from "@/components/blog-structured-data"
+import { BlogCTA } from "@/components/blog-cta"
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react"
 
 interface BlogPostPageProps {
@@ -165,6 +166,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             className="blog-content mb-16"
             dangerouslySetInnerHTML={{ __html: post.htmlContent }}
           />
+
+          <BlogCTA />
         </article>
       </div>
 
